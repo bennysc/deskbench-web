@@ -27,6 +27,18 @@ Six of the seven task types that Sonnet 5.6 mostly fails come down to fitting sh
 
 *Done when* each app has at least two tasks that a strong model fails more than half the time, for more than one kind of reason.
 
+## Easy to run
+
+Today you build each app's image yourself, and some take long. The aim: one command, no building, and the same bytes for everybody.
+
+- [ ] **One ready-made image per app** on GitHub's registry, with our small server inside. A version of the benchmark names the exact
+      image by checksum, and every result records it. Building it yourself stays possible.
+- [ ] `deskbench check` fetches an app and runs our solutions, to show that everything works before a model is paid for.
+- [ ] **Licences first.** Changed apps need their source and a clear note beside them, and changed CADCraft may not carry its makers'
+      marks. We would rather have our switch accepted into the app itself.
+- [ ] **Adapters** for [Harbor](https://harborframework.com/docs), which several other tools can load, then for
+      [Inspect](https://inspect.aisi.org.uk). Both must keep the model to screen, mouse and keyboard.
+
 ## Then: a real baseline
 
 The runs so far chose tasks. They are not scores.
