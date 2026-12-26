@@ -15,7 +15,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // The Worker only exists to send www and http to https://deskbench.ai; hashed files and films skip it.
-    "run_worker_first": ["/*", "!/_astro/*", "!/films/*", "!/versus/*"]
+    // The Worker sends www and http to https://deskbench.ai, and films in parts. Hashed files skip it.
+    "run_worker_first": ["/*", "!/_astro/*"]
   }
 }
