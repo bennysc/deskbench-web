@@ -1,0 +1,85 @@
+---
+/** One mark per trial. */
+import { hardOf, kinds, lower, marks, models, solved, templates } from '../lib/site';
+import Marks from './Marks.astro';
+
+interface Props {
+  hard?: boolean;
+}
+
+const { hard = false } = Astro.props;
+const share = (name: string) => solved(marks('cc-sonnet', name)) / Math.max(1, marks('cc-sonnet', name).length);
+const rows = templates.filter(({ name }) => !hard || hardOf(name) > 0).sort((a, b) => share(a.name) - share(b.name));
+---
+
+<p class="legend">{kinds.map(({ key, name }) => <span><i class={key} />{name}</span>)}</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Trials by task and model">
+  <table>
+    <thead>
+      <tr><th scope="col">Task</th>{models.map(({ name }) => <th scope="col">{name}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ name, app, takes }) => (
+          <tr>
+            <th scope="row"><a href={`/tasks/${name}/`}>{name}</a> <small>{app}: {lower(takes)}</small></th>
+            {models.map(({ id }) => <td><Marks list={marks(id, name)} /></td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.35;
+  }
+
+  th,
+  td {
+    padding: 0.625rem 1.25rem 0.625rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    vertical-align: bottom;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  tbody th {
+    min-width: 11rem;
+    font-weight: 600;
+  }
+
+  small {
+    display: block;
+    max-width: 24rem;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+</style>

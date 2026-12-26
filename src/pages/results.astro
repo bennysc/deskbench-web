@@ -1,0 +1,47 @@
+---
+import Trials from '../components/Trials.astro';
+import Base from '../layouts/Base.astro';
+import { countedTrials, repo } from '../lib/site';
+---
+
+<Base title="Results" description="The state of DeskBench results: all trials so far, and the baseline that is still to come.">
+  <section>
+    <h1>Results</h1>
+    <p class="lede">There is no ranking yet. The {countedTrials} runs below chose the tasks, so they can't also be the score.</p>
+  </section>
+
+  <section>
+    <h2>Baseline <span class="wip">In progress</span></h2>
+    <p>Three clean passes for every model, with the same loop, request, actions and limits. For each model it will show:</p>
+    <ul>
+      <li>tasks solved at least once, and solved every time</li>
+      <li>time, actions, tokens and cost, beside the score and never mixed into it</li>
+      <li>the effort level it ran at</li>
+    </ul>
+    <p>Command-line agents bring their own instructions, so they get a table of their own.</p>
+  </section>
+
+  <section>
+    <h2>Trials so far</h2>
+    <Trials />
+    <h3>How to read this</h3>
+    <ul>
+      <li>One mark is one run. Both tasks of a kind are counted together.</li>
+      <li>There are few runs, and not every model tried every task the same number of times.</li>
+      <li>Claude and Gemini models ran in their makers' command-line agents. DeepSeek ran in our own loop over the API. That alone can change results.</li>
+      <li>Runs that broke for technical reasons are left out.</li>
+      <li>In QGIS, formulas and scripts were switched off. With them on, Sonnet writes a solver and mostly solves <a href="/tasks/estate/">estate</a>.</li>
+    </ul>
+    <p><a href={`${repo}/blob/main/docs/devlog.md`}>The dev log</a> tells how the tasks were chosen, what was too easy and which bugs were ours.</p>
+  </section>
+
+  <section>
+    <h2>Run it yourself</h2>
+    <p>You need Docker, <a href="https://docs.astral.sh/uv/">uv</a> and an OpenRouter key.</p>
+    <pre><code>{`git clone ${repo}
+cd desk-bench
+docker build -f docker/Dockerfile --target app -t deskbench/cadcraft:app .
+uv run deskbench run deepseek-flash --tasks nest-1`}</code></pre>
+    <p><a href={`${repo}#try-it`}>The other apps and commands</a> <span class="wip">Ready-made images are planned</span></p>
+  </section>
+</Base>

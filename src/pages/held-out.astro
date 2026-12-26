@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { repo } from '../lib/site';
+---
+
+<Base title="Held-out set" description="How DeskBench will keep some tasks private, and how anyone can check that they never changed.">
+  <section>
+    <h1>Held-out set</h1>
+    <p class="lede">Public tasks end up in training data sooner or later. So some tasks will never be public.</p>
+    <p><span class="wip">In progress</span> The set isn't finished, and no result on this site uses it.</p>
+  </section>
+  <section>
+    <h2>How it will work</h2>
+    <ul>
+      <li><b>Different kinds of work, not different numbers.</b> A model that has seen every public task has still not seen these.</li>
+      <li><b>Same rules.</b> Each task is made, proven and graded by the public code.</li>
+      <li><b>Frozen, and you can check it.</b> We publish a fingerprint of the set before the first result. If the set is ever opened, anyone can see that it never changed.</li>
+      <li><b>Only totals are published.</b> No requests, pictures or logs.</li>
+      <li><b>Models see it only over an API that doesn't keep data for training.</b> Their providers still receive the requests, so tasks will be replaced over time.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>A second check: variations</h2>
+    <p>
+      A small frozen set of variations of public tasks will show whether a model that solves a task also solves its
+      siblings. If it doesn't, it may have remembered the answer.
+    </p>
+  </section>
+  <section>
+    <h2>Having a model tested</h2>
+    <p>That will be possible once the set is ready. Until then, <a href={`${repo}/issues`}>open an issue</a> and say which model.</p>
+  </section>
+</Base>

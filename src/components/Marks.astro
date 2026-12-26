@@ -1,0 +1,36 @@
+---
+import { type Kind, solved } from '../lib/site';
+
+interface Props {
+  list: Kind[];
+}
+
+const { list } = Astro.props;
+---
+
+{
+  list.length ? (
+    <>
+      <span class="marks" aria-hidden="true">{list.map((m) => <i class={m} />)}</span>
+      <span class="count">{solved(list)} of {list.length}</span>
+    </>
+  ) : (
+    <span class="count">not run</span>
+  )
+}
+
+<style>
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    max-width: 9.25rem;
+    padding: 0.1875rem 0;
+  }
+
+  .count {
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+</style>

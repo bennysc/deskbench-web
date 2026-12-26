@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "deskbench-web",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Without this, `wrangler dev` sees deskbench.ai and redirects to the live site.
+  "dev": { "host": "localhost" },
+  "routes": [
+    { "pattern": "deskbench.ai", "custom_domain": true },
+    { "pattern": "www.deskbench.ai", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // The Worker only exists to send www and http to https://deskbench.ai; hashed files and films skip it.
+    "run_worker_first": ["/*", "!/_astro/*", "!/films/*", "!/versus/*"]
+  }
+}

@@ -1,0 +1,183 @@
+---
+import Film from '../components/Film.astro';
+import Trials from '../components/Trials.astro';
+import Base from '../layouts/Base.astro';
+import { hardTasks, lower, repo, templates } from '../lib/site';
+
+const total = templates.flatMap((t) => t.tasks).length;
+const compared = templates.filter((t) => t.versus);
+const apps = [...new Set(templates.map((t) => t.app))];
+const first = compared[0]!;
+---
+
+<Base>
+  <section class="intro">
+    <h1>Hard but fair tasks for computer-use models</h1>
+    <div>
+      <p class="lede">
+        A model gets a screenshot, a mouse and a keyboard, and real work to do in design and mapping apps. Code checks
+        the finished drawing exactly.
+      </p>
+      <div class="row">
+        <a class="button main" href="/tasks/">See the tasks</a>
+        <a class="button" href={repo}>Code on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The same task, done by our solution and two models</h2>
+    <div class="pick" role="group" aria-label="Choose a task">
+      {compared.map((t, i) => (
+        <button type="button" data-name={t.name} data-takes={`${t.app}: ${lower(t.takes)}.`} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>
+      ))}
+    </div>
+    <p id="takes" aria-live="polite">{first.app}: {lower(first.takes)}.</p>
+    <Film id="compare" src={`versus/${first.name}`} label="Our solution, a model that solves the task and one that fails, side by side, with their progress" />
+    <p class="quiet note">
+      Built from the runs' own screenshots. The three are lined up by how much of the work is done, so whoever is ahead
+      waits. The runs shown are single trials.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why the results can be trusted</h2>
+    <div class="grid">
+      <div>
+        <h3>Made in one go</h3>
+        <p>One small program gives the request, the goal, the grader and a solution with mouse and keyboard. They can't disagree.</p>
+      </div>
+      <div>
+        <h3>Proven solvable</h3>
+        <p>Our solution sits the same test as a model, at two screen sizes, and has to be perfect.</p>
+      </div>
+      <div>
+        <h3>One right answer</h3>
+        <p>Where the answer has to be found, a solver shows that no other one fits. Every rule we grade is in the request.</p>
+      </div>
+      <div>
+        <h3>Any route counts</h3>
+        <p>Only the finished drawing is graded. Clicks are never compared with ours, and nothing hangs on one exact pixel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What models still fail</h2>
+    <p>
+      Sonnet 5.6 solves most of the {total} tasks, and fails {hardTasks.length} of them more than half the time. Almost all of those
+      come down to fitting shapes together, and it nearly always gives up before touching the drawing.
+    </p>
+    <Trials hard />
+    <p class="quiet">These trials helped us choose tasks. They are not scores. <a href="/results/">All trials, and what is missing</a></p>
+  </section>
+
+  <section>
+    <h2>Where it stands</h2>
+    <ul class="state">
+      <li><b>Ready</b><span><a href="/tasks/">{total} tasks in {apps.length} apps</a>: {apps.join(', ')}. Frozen as v0.1.</span></li>
+      <li><b>Ready</b><span>The framework that makes, proves and grades tasks, with a reward for every step for training.</span></li>
+      <li><b class="wip">In progress</b><span><a href="/results/">A baseline</a> with three clean passes for every model.</span></li>
+      <li><b class="wip">In progress</b><span><a href="/held-out/">A held-out set</a> that is not public.</span></li>
+      <li><b class="wip">Planned</b><span>A training run, to see whether these tasks teach a model anything. <a href="/roadmap/">Roadmap</a></span></li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const film = document.querySelector<HTMLVideoElement>('#compare')!;
+  const takes = document.querySelector('#takes')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.pick button');
+  for (const button of buttons)
+    button.addEventListener('click', () => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+      film.poster = `/versus/${button.dataset.name}.jpg`;
+      film.src = `/versus/${button.dataset.name}.mp4`;
+      takes.textContent = button.dataset.takes!;
+      film.play().catch(() => {});
+    });
+</script>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem 4rem;
+    align-items: end;
+  }
+
+  .intro > *,
+  .intro > div > :last-child {
+    margin-bottom: 0;
+  }
+
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .pick button {
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--body);
+    font: 400 1.0625rem / 1.3 var(--sans);
+    cursor: pointer;
+  }
+
+  .pick button:hover {
+    border-color: var(--ink);
+  }
+
+  .pick button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  @media (scripting: none) {
+    .pick {
+      display: none;
+    }
+  }
+
+  .note {
+    margin-top: 0.75rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  .grid h3 {
+    margin-bottom: 0.375rem;
+  }
+
+  .grid p {
+    margin: 0;
+  }
+
+  .state {
+    max-width: none;
+    padding: 0;
+    list-style: none;
+  }
+
+  .state li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .state b {
+    justify-self: start;
+  }
+</style>

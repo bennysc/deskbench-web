@@ -1,0 +1,30 @@
+i.solved,
+i.wrong,
+i.gave {
+  box-sizing: border-box;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+i.solved {
+  background: var(--blue);
+}
+
+i.wrong {
+  border-radius: 2px;
+  background: var(--orange);
+  transform: rotate(45deg) scale(0.8);
+}
+
+i.gave {
+  border: 2px solid var(--grey);
+}
+
+@media (forced-colors: active) {
+  i.solved,
+  i.wrong {
+    background: CanvasText;
+  }
+}

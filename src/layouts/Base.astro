@@ -1,0 +1,151 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-semi-condensed/600.css';
+import '../styles/global.css';
+import '../styles/marks.css';
+import { blog, repo, webRepo } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Hard but fair tasks for computer-use models in real design and mapping apps. Code checks the finished drawing exactly.',
+} = Astro.props;
+const full = title ? `${title} | DeskBench` : 'DeskBench: hard but fair tasks for computer-use models';
+const url = new URL(Astro.url.pathname, Astro.site);
+const pages = [
+  { href: '/tasks/', name: 'Tasks' },
+  { href: '/results/', name: 'Results' },
+  { href: '/held-out/', name: 'Held-out set' },
+  { href: '/roadmap/', name: 'Roadmap' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/films/nest-start.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="name" href="/"><img src="/favicon.svg" alt="" width="32" height="32" />DeskBench</a>
+        <nav aria-label="Main">
+          {pages.map(({ href, name }) => (
+            <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{name}</a>
+          ))}
+          <a href={repo}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer>
+      <div class="wrap foot">
+        <p>
+          DeskBench v0.1, a preview. Made by <a href={blog}>Ben Cunningham</a>, who writes about it on
+          <a href={blog}>contextbandit.com</a>.
+        </p>
+        <p><a href={repo}>Benchmark code</a><a href={webRepo}>Website code</a><a href={`${repo}/issues`}>Report a problem</a></p>
+        <p class="quiet">
+          The tasks are test material. Please do not train models on them. The apps belong to their makers, who have no
+          part in this project.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -100vw;
+  }
+
+  .skip:focus {
+    left: 1rem;
+    z-index: 2;
+    background: var(--paper);
+  }
+
+  header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 0.875rem;
+  }
+
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink);
+    font: 600 1.375rem / 1 var(--head);
+    text-decoration: none;
+  }
+
+  .name img {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  nav a {
+    padding: 0.25rem 0;
+    color: var(--body);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--ink);
+    box-shadow: 0 2px 0 var(--amber);
+  }
+
+  footer {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    background: var(--sheet);
+  }
+
+  .foot {
+    padding-block: 2rem;
+  }
+
+  .foot p:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .foot p:last-child {
+    margin: 0;
+  }
+</style>

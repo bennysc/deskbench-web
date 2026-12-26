@@ -1,0 +1,49 @@
+---
+/** A recording made from the screenshots of real runs, by scripts/film.py and scripts/side_by_side.py in desk-bench. */
+interface Props {
+  /** Path under public/, without the ending. */
+  src: string;
+  poster?: string;
+  label: string;
+  id?: string;
+}
+
+const { src, poster = src, label, id } = Astro.props;
+---
+
+<video id={id} data-film controls muted loop playsinline preload="none" width="1280" height="764" poster={`/${poster}.jpg`} src={`/${src}.mp4`} aria-label={label}></video>
+
+<script>
+  // Films play while they are on screen, unless the reader prefers less motion or has paused them.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ours = new WeakSet<HTMLVideoElement>();
+    const stopped = new WeakSet<HTMLVideoElement>();
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const film = target as HTMLVideoElement;
+          if (isIntersecting && !stopped.has(film)) film.play().catch(() => {});
+          else if (!isIntersecting && !film.paused) {
+            ours.add(film);
+            film.pause();
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    for (const film of document.querySelectorAll<HTMLVideoElement>('video[data-film]')) {
+      film.addEventListener('pause', () => {
+        if (!ours.delete(film)) stopped.add(film);
+      });
+      film.addEventListener('play', () => stopped.delete(film));
+      watcher.observe(film);
+    }
+  }
+</script>
+
+<style>
+  video {
+    border: 1px solid var(--line);
+    box-sizing: border-box;
+  }
+</style>

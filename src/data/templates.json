@@ -1,0 +1,354 @@
+[
+ {
+  "name": "nest",
+  "app": "CADCraft",
+  "takes": "Plan how irregular parts fit on a plate",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "nest-1",
+    "prompt": "On the left is an offcut of steel plate. On the right are the 10 parts we want to cut from it, at full size. Arrange all the parts on the plate so that none of them overlap or stick out over its edge. They use up the whole plate, and there is only one arrangement that works. You may turn the parts, but not flip them over: the plate is painted on one side. Leave the outline of the plate where it is.",
+    "steps": 80,
+    "limit": 140,
+    "sha256": "f7edba1d1f44c0bd27824dfa60b8798a2ba46aae9031705f971deb399f43f097"
+   },
+   {
+    "id": "nest-2",
+    "prompt": "On the left is an offcut of steel plate. On the right are the 10 parts we want to cut from it, at full size. Arrange all the parts on the plate so that none of them overlap or stick out over its edge. They use up the whole plate, and there is only one arrangement that works. You may turn the parts, but not flip them over: the plate is painted on one side. Leave the outline of the plate where it is.",
+    "steps": 80,
+    "limit": 140,
+    "sha256": "ca30e0ee3f1ce6a6a6e452c72ebd602f98f87967609c657b896599d2507a5dfa"
+   }
+  ]
+ },
+ {
+  "name": "backplane",
+  "app": "CADCraft",
+  "takes": "Lay out odd shapes under several rules at once",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "backplane-1",
+    "prompt": "Place all seven electrical assemblies (C1 through C7) from the staging tray on the right onto the 7x6 backplane grid on the left (each bay is 60x60 mm, columns 0 to 6 left-to-right and rows 0 to 5 bottom-to-top). Any assembly may be rotated in 90-degree steps in the plane, but must NOT be mirror-flipped or resized. Align each assembly onto its grid bays so every outer edge stays inset 6 mm from the bay lines (every assembly is already drawn with that 6 mm inset). Leave no copies in the staging tray, and leave the enclosure, grid, fixed features, and all labels untouched. There is exactly one layout satisfying all of the following engineering rules at once: (1) No assembly may overlap another assembly, ENTRY, or either STUD (assemblies may occupy or touch BUS). (2) C5 must either occupy BUS or share a bay edge with BUS. (3) C7 must touch the top edge (at least one bay in row 5). (4) Thermal convection: no bay of C2 may sit directly above any bay of C3, and no bay of C6 may sit directly above any bay of C7 (same column with a higher row number). (5) EMI clearance: C1 and C5 must not touch (not even at a corner), and C4 and C7 must not touch (not even at a corner). (6) Wiring adjacency: C5 must share a bay edge with C7, and C6 must share a bay edge with C7. (7) Wiring channel: starting from ENTRY and stepping horizontally or vertically through empty bays (not occupied by any assembly or STUD), the reachable channel (ENTRY together with all empty bays connected to it) must touch every assembly C1 through C7 along at least one bay edge.",
+    "steps": 55,
+    "limit": 100,
+    "sha256": "2c11f17a6cb8d27724f8f487e77adbdd5c4c7d30dfab47f5a279910611830890"
+   },
+   {
+    "id": "backplane-2",
+    "prompt": "Place all seven electrical assemblies (C1 through C7) from the staging tray on the right onto the 7x6 backplane grid on the left (each bay is 60x60 mm, columns 0 to 6 left-to-right and rows 0 to 5 bottom-to-top). Any assembly may be rotated in 90-degree steps in the plane, but must NOT be mirror-flipped or resized. Align each assembly onto its grid bays so every outer edge stays inset 6 mm from the bay lines (every assembly is already drawn with that 6 mm inset). Leave no copies in the staging tray, and leave the enclosure, grid, fixed features, and all labels untouched. There is exactly one layout satisfying all of the following engineering rules at once: (1) No assembly may overlap another assembly, ENTRY, or either STUD (assemblies may occupy or touch BUS). (2) C7 must either occupy BUS or share a bay edge with BUS. (3) C3 must touch the top edge (at least one bay in row 5). (4) Thermal convection: no bay of C1 may sit directly above any bay of C4, and no bay of C5 may sit directly above any bay of C7 (same column with a higher row number). (5) EMI clearance: C2 and C6 must not touch (not even at a corner), and C2 and C5 must not touch (not even at a corner). (6) Wiring adjacency: C3 must share a bay edge with C4, and C5 must share a bay edge with C6. (7) Wiring channel: starting from ENTRY and stepping horizontally or vertically through empty bays (not occupied by any assembly or STUD), the reachable channel (ENTRY together with all empty bays connected to it) must touch every assembly C1 through C7 along at least one bay edge.",
+    "steps": 55,
+    "limit": 100,
+    "sha256": "c877105a74b112b4013ecf1afa7c8af3f7246e77ee63ebd132f1e5b843b69a57"
+   }
+  ]
+ },
+ {
+  "name": "workshop",
+  "app": "CADCraft",
+  "takes": "Lay out odd shapes under several rules at once",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "workshop-1",
+    "prompt": "Place all seven machines (M1 through M7) from the staging area on the right onto the 7x6 workshop floor grid on the left (each bay is 1000x1000 mm, columns 0 to 6 left-to-right and rows 0 to 5 bottom-to-top). Any machine may be rotated in 90-degree steps in the plane, but must NOT be mirror-flipped or resized. Align each machine onto its grid bays so every outer edge stays inset 100 mm from the bay lines (every machine is already drawn with that 100 mm inset). Leave no copies in the staging area, and leave the walls, grid, fixed features, and all labels untouched. There is exactly one layout satisfying all of the following rules at once: (1) No machine may overlap another machine, DOOR, COL, or ELEC (machines may occupy or touch PWR). (2) M5 must touch the top wall (at least one bay in row 5). (3) M3 must either occupy PWR or share a bay edge with PWR. (4) Horizontal discharge clearance: no bay of M6 may sit directly to the right of any bay of M2, and no bay of M6 may sit directly to the right of any bay of M1 (same row with a higher column number). (5) Isolation: M1 and M4 must not touch (not even at a corner), and M2 and M7 must not touch (not even at a corner). (6) Workflow adjacency: M4 must share a bay edge with M5, and M2 must share a bay edge with M3. (7) Walkable aisle: starting from DOOR and stepping horizontally or vertically through empty bays (not occupied by any machine, COL, or ELEC), the reachable walkable region (DOOR together with all empty bays connected to it) must touch every machine M1 through M7 along at least one bay edge.",
+    "steps": 55,
+    "limit": 100,
+    "sha256": "3210f33c7b836894aa02ab96f652f22764594a71ceb94ada726f7f8412a95bd3"
+   },
+   {
+    "id": "workshop-2",
+    "prompt": "Place all seven machines (M1 through M7) from the staging area on the right onto the 7x6 workshop floor grid on the left (each bay is 1000x1000 mm, columns 0 to 6 left-to-right and rows 0 to 5 bottom-to-top). Any machine may be rotated in 90-degree steps in the plane, but must NOT be mirror-flipped or resized. Align each machine onto its grid bays so every outer edge stays inset 100 mm from the bay lines (every machine is already drawn with that 100 mm inset). Leave no copies in the staging area, and leave the walls, grid, fixed features, and all labels untouched. There is exactly one layout satisfying all of the following rules at once: (1) No machine may overlap another machine, DOOR, COL, or ELEC (machines may occupy or touch PWR). (2) M6 must touch the top wall (at least one bay in row 5). (3) M7 must either occupy PWR or share a bay edge with PWR. (4) Horizontal discharge clearance: no bay of M5 may sit directly to the right of any bay of M6, and no bay of M5 may sit directly to the right of any bay of M7 (same row with a higher column number). (5) Isolation: M2 and M3 must not touch (not even at a corner), and M3 and M6 must not touch (not even at a corner). (6) Workflow adjacency: M3 must share a bay edge with M7, and M1 must share a bay edge with M2. (7) Walkable aisle: starting from DOOR and stepping horizontally or vertically through empty bays (not occupied by any machine, COL, or ELEC), the reachable walkable region (DOOR together with all empty bays connected to it) must touch every machine M1 through M7 along at least one bay edge.",
+    "steps": 55,
+    "limit": 100,
+    "sha256": "ccba4fe067d11d5fa69c7d9dd6f808b768467f9e5d4b447aab03473f54dea5f5"
+   }
+  ]
+ },
+ {
+  "name": "wires",
+  "app": "CADCraft",
+  "takes": "Follow one line through a sheet too dense to read at once",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "wires-1",
+    "prompt": "The drawing holds a scan of an old wiring diagram. Wires that cross are not connected. Find out where the wires that start at A4, A29 and A35 on the left end on the right. Draw a circle 5 mm in diameter around each of those three end terminals, centred on the terminal.",
+    "steps": 12,
+    "limit": 100,
+    "sha256": "11fe0c186a4617cd77465b9272fd7c7fb301ac0ef4f1647e4b9d25e47465c75c"
+   },
+   {
+    "id": "wires-2",
+    "prompt": "The drawing holds a scan of an old wiring diagram. Wires that cross are not connected. Find out where the wires that start at A18, A36 and A41 on the left end on the right. Draw a circle 5 mm in diameter around each of those three end terminals, centred on the terminal.",
+    "steps": 12,
+    "limit": 100,
+    "sha256": "3b686c6b950cbd4a9cec75912d1875a9482ac7beaaf462da43e41b743b25e077"
+   }
+  ]
+ },
+ {
+  "name": "approved",
+  "app": "CADCraft",
+  "takes": "Find every difference between two large layouts",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "approved-1",
+    "prompt": "On the left is a scan of the approved print of a plate, at full size. On the right is our drawing of the same plate. Someone edited our drawing by mistake, in several places. Find every difference and correct our drawing, so that every hole has the same diameter and the same place in the plate as on the print. All diameters are 4, 6 or 8 mm. Leave the scan and everything that is already right as it is.",
+    "steps": 29,
+    "limit": 100,
+    "sha256": "431da3ebd24fc40bf4e5593f05e3988f338b63d244b853c97b6f1498e48c6e9e"
+   },
+   {
+    "id": "approved-2",
+    "prompt": "On the left is a scan of the approved print of a plate, at full size. On the right is our drawing of the same plate. Someone edited our drawing by mistake, in several places. Find every difference and correct our drawing, so that every hole has the same diameter and the same place in the plate as on the print. All diameters are 4, 6 or 8 mm. Leave the scan and everything that is already right as it is.",
+    "steps": 29,
+    "limit": 100,
+    "sha256": "c791addde79543bee34693feef450d8e85f974c892312833475e5f2d367aaac2"
+   }
+  ]
+ },
+ {
+  "name": "stack",
+  "app": "SolidCraft",
+  "takes": "Turn loose blocks in 3D so that they close up",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "stack-1",
+    "prompt": "The load on the pallet is only partly stacked: the grey castings are already where they belong. Put the other 8, Part A to Part H, on top of and between them, so that the finished load is one solid block, 80 mm along X, 80 mm along Y and 60 mm high, flush with the edges of the pallet. The pallet's top has its corner at 0,0,0 and runs towards plus X and plus Y. All castings are made up of 20 mm cubes. You may turn them any way you like, but they may not overlap, and there is only one arrangement that works. Do not worry about the order in which they could be lifted into place. The box around each loose casting now has its lowest corner here: Part A at 160,140,0; Part B at 280,140,0; Part C at 400,140,0; Part D at 520,140,0; Part E at 160,20,0; Part F at 280,20,0; Part G at 400,20,0; Part H at 520,20,0. Leave the grey castings and the pallet as they are.",
+    "steps": 48,
+    "limit": 150,
+    "sha256": "7d8e05d4f7046ce8872a4fa1296c183f52eae862df91b11d90e52420e0a9a57c"
+   },
+   {
+    "id": "stack-2",
+    "prompt": "The load on the pallet is only partly stacked: the grey castings are already where they belong. Put the other 8, Part A to Part H, on top of and between them, so that the finished load is one solid block, 80 mm along X, 80 mm along Y and 60 mm high, flush with the edges of the pallet. The pallet's top has its corner at 0,0,0 and runs towards plus X and plus Y. All castings are made up of 20 mm cubes. You may turn them any way you like, but they may not overlap, and there is only one arrangement that works. Do not worry about the order in which they could be lifted into place. The box around each loose casting now has its lowest corner here: Part A at 160,140,0; Part B at 280,140,0; Part C at 400,140,0; Part D at 520,140,0; Part E at 160,20,0; Part F at 280,20,0; Part G at 400,20,0; Part H at 520,20,0. Leave the grey castings and the pallet as they are.",
+    "steps": 48,
+    "limit": 150,
+    "sha256": "3fdfba39ffeb2be37035a40509dcf2cc3edaac8c8c4becdcfc12b15c615a3a6e"
+   }
+  ]
+ },
+ {
+  "name": "machine",
+  "app": "SolidCraft",
+  "takes": "Work on a part from every side, from a drawing",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "machine-1",
+    "prompt": "Beside the blank lies a scan of its shop drawing. The blank already has the right outside shape, but it lies in another position than the drawing shows. Drill all the holes from the drawing into it, without moving it. The drawing shows every side as you see it when you look straight at it. The numbers below and to the left of a view are how far the hole centres are from the left and from the lower end of that view. All holes are blind, start on the outside and go straight in, made with an ordinary drill with a 118 degree point. The depth is that of the full-width part, without the point.",
+    "steps": 90,
+    "limit": 170,
+    "sha256": "36d99ff032820fee332f275ab3fa27248743b3d135718736a3456bbfa94518ec"
+   },
+   {
+    "id": "machine-2",
+    "prompt": "Beside the blank lies a scan of its shop drawing. The blank already has the right outside shape, but it lies in another position than the drawing shows. Drill all the holes from the drawing into it, without moving it. The drawing shows every side as you see it when you look straight at it. The numbers below and to the left of a view are how far the hole centres are from the left and from the lower end of that view. All holes are blind, start on the outside and go straight in, made with an ordinary drill with a 118 degree point. The depth is that of the full-width part, without the point.",
+    "steps": 90,
+    "limit": 170,
+    "sha256": "babcc134a31300f9ec12364c92fdf65178de254f753276e81ee1e17033fc33bf"
+   }
+  ]
+ },
+ {
+  "name": "resize",
+  "app": "SolidCraft",
+  "takes": "Build the rule by which a part grows, not just its size",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "resize-1",
+    "prompt": "The bracket is right at its present size, 180 x 90 mm, but all its sizes and places are fixed numbers. We sell it in any length from 120 to 240 mm and any width from 60 to 120 mm. The scan below it shows the smallest and the largest one, both lying the same way as ours. The thick grid lines are 10 mm apart. In between, everything changes evenly: how far a hole is along the bracket depends only on the length, how far it is across only on the width, and each grows in a straight line from the smallest to the largest. The holes keep their diameter. Change the design so that someone only has to change the parameters length and width to get the right bracket of any size. We will try several sizes. Leave both parameters at their present values.",
+    "steps": 91,
+    "limit": 160,
+    "sha256": "e9f70d25bc4628c0b65f3fc89108490968ee89291cda9c8d76e87ade20c3f971"
+   },
+   {
+    "id": "resize-2",
+    "prompt": "The bracket is right at its present size, 180 x 90 mm, but all its sizes and places are fixed numbers. We sell it in any length from 120 to 240 mm and any width from 60 to 120 mm. The scan below it shows the smallest and the largest one, both lying the same way as ours. The thick grid lines are 10 mm apart. In between, everything changes evenly: how far a hole is along the bracket depends only on the length, how far it is across only on the width, and each grows in a straight line from the smallest to the largest. The holes keep their diameter. Change the design so that someone only has to change the parameters length and width to get the right bracket of any size. We will try several sizes. Leave both parameters at their present values.",
+    "steps": 88,
+    "limit": 160,
+    "sha256": "e1ee45627cca94855dad4bb5b09df84d37fe6365135a3297e59f6cba9c92f8f0"
+   }
+  ]
+ },
+ {
+  "name": "atlas",
+  "app": "MaterialCraft",
+  "takes": "Fit shapes together, then work out the turns and shifts",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "atlas-1",
+    "prompt": "This graph builds a texture atlas. The gray area of the atlas is locked, and the 8 decals still have to go into the black area. They lie in the middle of their own pictures now, one on top of the other. Arrange all of them in the black area at their present size, without overlapping each other or the gray area. They fill it completely, and there is only one arrangement that works. A decal may be turned by quarter turns, but not mirrored, because there will be text on them. Every decal has its own Transformation 2D node, and its settings are all you need to change.",
+    "steps": 82,
+    "limit": 170,
+    "sha256": "deb6a5d8d19ed347d5b2727f01d643349e199273e63052db31c4f93d0ebfefa9"
+   },
+   {
+    "id": "atlas-2",
+    "prompt": "This graph builds a texture atlas. The gray area of the atlas is locked, and the 8 decals still have to go into the black area. They lie in the middle of their own pictures now, one on top of the other. Arrange all of them in the black area at their present size, without overlapping each other or the gray area. They fill it completely, and there is only one arrangement that works. A decal may be turned by quarter turns, but not mirrored, because there will be text on them. Every decal has its own Transformation 2D node, and its settings are all you need to change.",
+    "steps": 84,
+    "limit": 170,
+    "sha256": "0082906d2580500030cbed0a6ef01ad487ac5f1e7937f76a2db0a7e4163bdb74"
+   }
+  ]
+ },
+ {
+  "name": "relink",
+  "app": "MaterialCraft",
+  "takes": "Undo a chain of picture operations in the mind",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "relink-1",
+    "prompt": "This graph makes a black and white tile, but the wires of its main path got lost. All nodes and their settings are still right, and the stencils are still connected to their nodes. The picture Reference shows how the tile used to come out. The path was one single chain from Shape through all eight nodes in between, each used once, to the output Tile. Find out in which order they were, and connect them so that the output looks exactly like the reference. Add puts the white of its stencil on the tile, Cut makes the tile black there, and Invert swaps black and white there. Turn left and Turn right are quarter turns, Mirror swaps left and right, Flip swaps top and bottom, Shift left moves the tile by a quarter of its width and Shift up by three eighths of its height, and what leaves on one side comes back on the other. The reference is only there to compare with. We remove it before we use the graph.",
+    "steps": 9,
+    "limit": 100,
+    "sha256": "56864826180b6f9a31c9cb90c12663d611b736e52fe432fec465512ac35a850d"
+   },
+   {
+    "id": "relink-2",
+    "prompt": "This graph makes a black and white tile, but the wires of its main path got lost. All nodes and their settings are still right, and the stencils are still connected to their nodes. The picture Reference shows how the tile used to come out. The path was one single chain from Shape through all eight nodes in between, each used once, to the output Tile. Find out in which order they were, and connect them so that the output looks exactly like the reference. Add puts the white of its stencil on the tile, Cut makes the tile black there, and Invert swaps black and white there. Turn left and Turn right are quarter turns, Mirror swaps left and right, Flip swaps top and bottom, Shift left moves the tile by a quarter of its width and Shift up by three eighths of its height, and what leaves on one side comes back on the other. The reference is only there to compare with. We remove it before we use the graph.",
+    "steps": 9,
+    "limit": 100,
+    "sha256": "fc4c83f1999c09bb27f8ff9d8d859c18a557230b1f19bc95c21ab337a26508bf"
+   }
+  ]
+ },
+ {
+  "name": "mitred",
+  "app": "QCAD",
+  "takes": "Cut parts with slanted edges from a sheet",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "mitred-1",
+    "prompt": "On the left is an offcut of steel plate. On the right are the 11 parts we want to cut from it, at full size. Some have mitred corners. Arrange all the parts on the plate so that none of them overlap or stick out over its edge. They use up the whole plate, and there is only one arrangement that works. You may turn the parts, but not flip them over: the plate is painted on one side. Leave the outline of the plate where it is.",
+    "steps": 131,
+    "limit": 220,
+    "sha256": "71434f2522ce1404586b354058a18c326faa7b639978a8074dc9e9f72965f459"
+   },
+   {
+    "id": "mitred-2",
+    "prompt": "On the left is an offcut of steel plate. On the right are the 11 parts we want to cut from it, at full size. Some have mitred corners. Arrange all the parts on the plate so that none of them overlap or stick out over its edge. They use up the whole plate, and there is only one arrangement that works. You may turn the parts, but not flip them over: the plate is painted on one side. Leave the outline of the plate where it is.",
+    "steps": 131,
+    "limit": 220,
+    "sha256": "848d893de0e25d9b7ccf678bfbe422782dd935701a5165a8b35042608a84e7ae"
+   }
+  ]
+ },
+ {
+  "name": "rust",
+  "app": "QCAD",
+  "takes": "Cut parts from a sheet with bad spots",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "rust-1",
+    "prompt": "On the left is a sheet of steel with a grid of 20 mm squares drawn on it. Every circle marks a square that has rusted through. On the right are the 9 parts we want to cut from the sheet, at full size. Arrange all the parts on the sheet so that their edges run along the grid lines, none of them overlap or stick out over the edge, and none of them covers a rusted square. Some good squares stay empty, but there is only one arrangement that works. You may turn the parts, but not flip them over: the sheet is painted on one side. Leave the sheet, its grid and the circles where they are.",
+    "steps": 99,
+    "limit": 220,
+    "sha256": "e7c6191813d050a57769e1bbd522909734df272e4e49b38c0db9a1c489ef079a"
+   },
+   {
+    "id": "rust-2",
+    "prompt": "On the left is a sheet of steel with a grid of 20 mm squares drawn on it. Every circle marks a square that has rusted through. On the right are the 9 parts we want to cut from the sheet, at full size. Arrange all the parts on the sheet so that their edges run along the grid lines, none of them overlap or stick out over the edge, and none of them covers a rusted square. Some good squares stay empty, but there is only one arrangement that works. You may turn the parts, but not flip them over: the sheet is painted on one side. Leave the sheet, its grid and the circles where they are.",
+    "steps": 117,
+    "limit": 220,
+    "sha256": "84d6b88ed112a967cfdc99bb530ed3f88e046aff2f108b25ec70ffa709e7adb5"
+   }
+  ]
+ },
+ {
+  "name": "index",
+  "app": "RustGIS",
+  "takes": "Put turned map sheets back in order",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "index-1",
+    "prompt": "On the left are 20 scanned map sheets, A to T. Together they make one map of 4 rows with 5 sheets each, but nobody kept the index, and many sheets went through the scanner turned by 90, 180 or 270 degrees. Roads are black and streams are blue. In the finished map every road and stream that reaches the edge of a sheet goes on in the next sheet at the same point, and at the outside of the map they just stop. Sheet A is the right way up and belongs in the top left corner. Only one arrangement works. Fill in the layer Sheet index, which is drawn on the right: give each cell the letter of the sheet that belongs there, in the field called sheet. Change nothing else.",
+    "steps": 40,
+    "limit": 110,
+    "sha256": "e4f68c29b5a4f79f9644b6ffbd14f0db3fee32e672865ae4e0e55f201d2f8c8a"
+   },
+   {
+    "id": "index-2",
+    "prompt": "On the left are 20 scanned map sheets, A to T. Together they make one map of 4 rows with 5 sheets each, but nobody kept the index, and many sheets went through the scanner turned by 90, 180 or 270 degrees. Roads are black and streams are blue. In the finished map every road and stream that reaches the edge of a sheet goes on in the next sheet at the same point, and at the outside of the map they just stop. Sheet A is the right way up and belongs in the top left corner. Only one arrangement works. Fill in the layer Sheet index, which is drawn on the right: give each cell the letter of the sheet that belongs there, in the field called sheet. Change nothing else.",
+    "steps": 40,
+    "limit": 110,
+    "sha256": "0ff43a069a46e83e0a22022270760a20de89f9c8863ac885a45bf29e415ad2d9"
+   }
+  ]
+ },
+ {
+  "name": "runoff",
+  "app": "RustGIS",
+  "takes": "See from contours where the rain runs",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "runoff-1",
+    "prompt": "The map shows hills and hollows by their contours, with a line for every 20 m of height. The lakes (blue letters) lie at the bottom of the hollows, and no water leaves them. 14 farms (red numbers) spread fertiliser. To know which lake each of them pollutes, follow the rain: from the farm it always runs straight down the steepest slope, until it reaches a lake. No farm lies close to the line where the answer changes. In the layer Farms, fill in the field lake for every farm with the letter of its lake. Change nothing else.",
+    "steps": 30,
+    "limit": 110,
+    "sha256": "431512d2580bd06cf891b3fd1680cc56933c273f54a85fe731994d41c93c68d9"
+   },
+   {
+    "id": "runoff-2",
+    "prompt": "The map shows hills and hollows by their contours, with a line for every 20 m of height. The lakes (blue letters) lie at the bottom of the hollows, and no water leaves them. 14 farms (red numbers) spread fertiliser. To know which lake each of them pollutes, follow the rain: from the farm it always runs straight down the steepest slope, until it reaches a lake. No farm lies close to the line where the answer changes. In the layer Farms, fill in the field lake for every farm with the letter of its lake. Change nothing else.",
+    "steps": 30,
+    "limit": 110,
+    "sha256": "f0b2ab1b957f11904560cfc7b7be2125aa9cee24aaaffbb6c822f87dd59bfe33"
+   }
+  ]
+ },
+ {
+  "name": "masts",
+  "app": "QGIS",
+  "takes": "See from contours which sites have a clear line of sight",
+  "versus": false,
+  "tasks": [
+   {
+    "id": "masts-1",
+    "prompt": "The map shows hills by their contours, with a line for every 20 m of height. 11 villages (blue numbers) are to get radio internet, and there is money for 3 of the 8 possible mast sites (red letters). A mast and a village can only talk if nothing is in the way: the straight line from the top of the mast, 30 m above the ground, to the top of the village's receiver, also 30 m above the ground, must not run into a hill. There are no close calls. Only one choice of 3 sites reaches every village. In the layer Villages, fill in the field mast for every village with the letter of the chosen site that reaches it. If more than one of the 3 does, take the first in the alphabet. Change nothing else.",
+    "steps": 8,
+    "limit": 150,
+    "sha256": "5d0fdc2b537014b6ee6a71b97891f9c88ea03bd4c63a6d8ce2bab3dc17dc3f45"
+   },
+   {
+    "id": "masts-2",
+    "prompt": "The map shows hills by their contours, with a line for every 20 m of height. 11 villages (blue numbers) are to get radio internet, and there is money for 3 of the 8 possible mast sites (red letters). A mast and a village can only talk if nothing is in the way: the straight line from the top of the mast, 30 m above the ground, to the top of the village's receiver, also 30 m above the ground, must not run into a hill. There are no close calls. Only one choice of 3 sites reaches every village. In the layer Villages, fill in the field mast for every village with the letter of the chosen site that reaches it. If more than one of the 3 does, take the first in the alphabet. Change nothing else.",
+    "steps": 8,
+    "limit": 150,
+    "sha256": "2881e43c8967314f81afe253dbcf0b70e9bee7183c84a825408b104a8459b438"
+   }
+  ]
+ },
+ {
+  "name": "estate",
+  "app": "QGIS",
+  "takes": "Discover the one shape that splits a region evenly",
+  "versus": true,
+  "tasks": [
+   {
+    "id": "estate-1",
+    "prompt": "The map shows an estate of 64 square fields, with their numbers. It is to be split among 8 heirs, A to H, whose houses are marked in red. The will says that each heir gets the land around their own house: 8 fields that hang together by their sides, with no other heir's house on them. To be fair, all 8 lots must have exactly the same shape. A lot may lie turned or flipped over. Only one split works. In the layer Fields, fill in the field heir for every field with the letter of the heir who gets it. Change nothing else.",
+    "steps": 8,
+    "limit": 100,
+    "sha256": "2f48070995ed22ec9eab4227fc5a9385056f22d42409569dc9dcb29d3afca004"
+   },
+   {
+    "id": "estate-2",
+    "prompt": "The map shows an estate of 64 square fields, with their numbers. It is to be split among 8 heirs, A to H, whose houses are marked in red. The will says that each heir gets the land around their own house: 8 fields that hang together by their sides, with no other heir's house on them. To be fair, all 8 lots must have exactly the same shape. A lot may lie turned or flipped over. Only one split works. In the layer Fields, fill in the field heir for every field with the letter of the heir who gets it. Change nothing else.",
+    "steps": 8,
+    "limit": 100,
+    "sha256": "742bf1b6f7518731b72176803e74cd89b14c2165e8ba398337be6f0934588675"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+# gitleaks' default rules, plus the key formats this project uses.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-(?:v\d+-)?[A-Za-z0-9_-]{20,}'''
+keywords = ["sk-or-"]
+
+[[rules]]
+id = "anthropic-any-key"
+description = "Anthropic API key or login token"
+regex = '''sk-ant-[A-Za-z0-9_-]{20,}'''
+keywords = ["sk-ant-"]
+
+[[rules]]
+id = "env-file-assignment"
+description = "A filled-in API key assignment"
+regex = '''(?i)\b[A-Z0-9_]*(?:API_KEY|API_TOKEN|AUTH_TOKEN|SECRET_KEY)\s*[=:]\s*["']?([A-Za-z0-9_\-]{24,})'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["api_key", "api_token", "auth_token", "secret_key"]
