@@ -1,13 +1,15 @@
 ---
 import Film from '../components/Film.astro';
+import ScoreChart from '../components/ScoreChart.astro';
 import Trials from '../components/Trials.astro';
 import Base from '../layouts/Base.astro';
-import { hardTasks, lower, repo, templates } from '../lib/site';
+import { hardTasks, lower, posts, repo, scores, templates, versus } from '../lib/site';
 
 const total = templates.flatMap((t) => t.tasks).length;
-const compared = templates.filter((t) => t.versus);
 const apps = [...new Set(templates.map((t) => t.app))];
-const first = compared[0]!;
+const first = templates[0]!;
+const says = (t: (typeof templates)[number]) => `${t.app}: ${lower(t.takes)}. ${versus(t.name)}`;
+const percent = (id: string) => `${Math.round(scores.find((s) => s.id === id)!.score)}%`;
 ---
 
 <Base>
@@ -21,22 +23,36 @@ const first = compared[0]!;
       <div class="row">
         <a class="button main" href="/tasks/">See the tasks</a>
         <a class="button" href={repo}>Code on GitHub</a>
+        <a class="button" href={posts}>Read the blog</a>
       </div>
     </div>
   </section>
 
   <section>
+    <h2>How models do on v0.1</h2>
+    <p>
+      Opus 5.6 scores {percent('cc-opus')}, Sonnet 5.6 {percent('cc-sonnet')}. The score is the share of runs that pass, averaged over the {total} tasks. Higher is better, further left is
+      {' '}quicker. A model that gives up early is quick too, so read both together.
+    </p>
+    <ScoreChart />
+    <p class="quiet">
+      These are early results from few runs, so small differences mean little. Some tasks were chosen because Sonnet or DeepSeek failed
+      them, which lowers the scores of those two. <a href="/results/">Every run, and how the score is worked out</a>
+    </p>
+  </section>
+
+  <section>
     <h2>The same task, done by the oracle and two models</h2>
     <div class="pick" role="group" aria-label="Choose a task">
-      {compared.map((t, i) => (
-        <button type="button" data-name={t.name} data-takes={`${t.app}: ${lower(t.takes)}.`} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>
+      {templates.map((t, i) => (
+        <button type="button" data-name={t.name} data-takes={says(t)} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>
       ))}
     </div>
-    <p id="takes" aria-live="polite">{first.app}: {lower(first.takes)}.</p>
-    <Film id="compare" src={`versus/${first.name}`} label="The oracle, a model that solves the task and one that fails, side by side, with their progress" />
+    <p id="takes" aria-live="polite">{says(first)}</p>
+    <Film id="compare" src={`versus/${first.name}`} label="The oracle and two models on the same task, side by side, with their progress" />
     <p class="quiet note">
       Built from the runs' own screenshots. The three are lined up by how much of the work is done, so whoever is ahead
-      waits. The runs shown are single trials.
+      waits. The oracle is our scripted run, which proves that the task can be done with a mouse and keyboard.
     </p>
   </section>
 
@@ -63,13 +79,13 @@ const first = compared[0]!;
   </section>
 
   <section>
-    <h2>What models still fail</h2>
+    <h2>What Sonnet still fails</h2>
     <p>
-      Sonnet 5.6 solves most of the {total} tasks, and fails {hardTasks.length} of them more than half the time. Almost all of those
+      Sonnet 5.6 does most of the {total} tasks, and doesn't pass {hardTasks.length} of them in more than half of its runs. Almost all of those
       come down to fitting shapes together, and it nearly always gives up before touching the drawing.
     </p>
     <Trials hard />
-    <p class="quiet">These trials helped us choose tasks. They are not scores. <a href="/results/">All trials, and what is missing</a></p>
+    <p class="quiet">One icon is one run. <a href="/results/">All tasks, and what is missing</a></p>
   </section>
 
   <section>

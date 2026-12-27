@@ -3,6 +3,11 @@
   "name": "nest",
   "app": "CADCraft",
   "takes": "Plan how irregular parts fit on a plate",
+  "typed": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -25,6 +30,11 @@
   "name": "backplane",
   "app": "CADCraft",
   "takes": "Lay out odd shapes under several rules at once",
+  "typed": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -47,7 +57,12 @@
   "name": "workshop",
   "app": "CADCraft",
   "takes": "Lay out odd shapes under several rules at once",
-  "versus": false,
+  "typed": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "workshop-1",
@@ -69,7 +84,12 @@
   "name": "wires",
   "app": "CADCraft",
   "takes": "Follow one line through a sheet too dense to read at once",
-  "versus": false,
+  "typed": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "wires-1",
@@ -91,7 +111,12 @@
   "name": "approved",
   "app": "CADCraft",
   "takes": "Find every difference between two large layouts",
-  "versus": false,
+  "typed": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "approved-1",
@@ -113,6 +138,11 @@
   "name": "stack",
   "app": "SolidCraft",
   "takes": "Turn loose blocks in 3D so that they close up",
+  "typed": {
+   "commands": "on",
+   "scripts": "none",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -135,7 +165,12 @@
   "name": "machine",
   "app": "SolidCraft",
   "takes": "Work on a part from every side, from a drawing",
-  "versus": false,
+  "typed": {
+   "commands": "on",
+   "scripts": "none",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "machine-1",
@@ -157,7 +192,12 @@
   "name": "resize",
   "app": "SolidCraft",
   "takes": "Build the rule by which a part grows, not just its size",
-  "versus": false,
+  "typed": {
+   "commands": "on",
+   "scripts": "none",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "resize-1",
@@ -179,6 +219,11 @@
   "name": "atlas",
   "app": "MaterialCraft",
   "takes": "Fit shapes together, then work out the turns and shifts",
+  "typed": {
+   "commands": "none",
+   "scripts": "on",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -201,6 +246,11 @@
   "name": "relink",
   "app": "MaterialCraft",
   "takes": "Undo a chain of picture operations in the mind",
+  "typed": {
+   "commands": "none",
+   "scripts": "on",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -223,6 +273,11 @@
   "name": "mitred",
   "app": "QCAD",
   "takes": "Cut parts with slanted edges from a sheet",
+  "typed": {
+   "commands": "on",
+   "scripts": "off",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -245,7 +300,12 @@
   "name": "rust",
   "app": "QCAD",
   "takes": "Cut parts from a sheet with bad spots",
-  "versus": false,
+  "typed": {
+   "commands": "on",
+   "scripts": "off",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "rust-1",
@@ -267,6 +327,11 @@
   "name": "index",
   "app": "RustGIS",
   "takes": "Put turned map sheets back in order",
+  "typed": {
+   "commands": "on",
+   "scripts": "none",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {
@@ -289,7 +354,12 @@
   "name": "runoff",
   "app": "RustGIS",
   "takes": "See from contours where the rain runs",
-  "versus": false,
+  "typed": {
+   "commands": "on",
+   "scripts": "none",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "runoff-1",
@@ -311,7 +381,12 @@
   "name": "masts",
   "app": "QGIS",
   "takes": "See from contours which sites have a clear line of sight",
-  "versus": false,
+  "typed": {
+   "commands": "on",
+   "scripts": "off",
+   "positions": "on"
+  },
+  "versus": true,
   "tasks": [
    {
     "id": "masts-1",
@@ -333,6 +408,11 @@
   "name": "estate",
   "app": "QGIS",
   "takes": "Discover the one shape that splits a region evenly",
+  "typed": {
+   "commands": "on",
+   "scripts": "off",
+   "positions": "on"
+  },
   "versus": true,
   "tasks": [
    {

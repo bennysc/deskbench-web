@@ -1,0 +1,174 @@
+---
+import Typed from '../components/Typed.astro';
+import Base from '../layouts/Base.astro';
+import { apps, repo, templates } from '../lib/site';
+
+const things = ['commands', 'scripts', 'positions'] as const;
+const names = { commands: 'Typed commands', scripts: 'Scripts', positions: 'Typed positions' };
+const outside = Object.entries(apps.outside);
+---
+
+<Base title="Apps" description="The six apps of DeskBench: what a model can use in each, what is switched off, and what can be varied.">
+  <section>
+    <h1>Apps</h1>
+    <p class="lede">What a model can use in each of the six apps, what is switched off, and what can be varied.</p>
+    <ul class="jump">{apps.apps.map((a) => <li><a href={`#${a.name.toLowerCase()}`}>{a.name}</a></li>)}</ul>
+  </section>
+
+  <section>
+    <h2>The same everywhere</h2>
+    <dl>
+      <div><dt>Input</dt><dd>{apps.every}</dd></div>
+      <div><dt>Screen</dt><dd>{apps.screens}</dd></div>
+      <div><dt>The oracle</dt><dd>{apps.oracle}</dd></div>
+      <div><dt>The app</dt><dd>Runs in its own container with no network. Every run starts from a fresh one.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>What can be typed in each task</h2>
+    <p>These switches are in the app itself. The request never mentions them.</p>
+    <ul>
+      <li><b>Commands:</b> starting a tool by typing its name.</li>
+      <li><b>Scripts:</b> any programming language in the app. Models use them to write solvers.</li>
+      <li><b>Positions:</b> exact coordinates, distances and angles as numbers.</li>
+    </ul>
+    <div class="scroll" tabindex="0" role="region" aria-label="What can be typed in each task">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">App</th><th scope="col">Commands</th><th scope="col">Scripts</th><th scope="col">Positions</th></tr></thead>
+        <tbody>
+          {templates.map((t) => (
+            <tr><th scope="row"><a href={`/tasks/${t.name}/`}>{t.name}</a></th><td>{t.app}</td>{things.map((k) => <td><Typed state={t.typed[k]} /></td>)}</tr>
+          ))}
+        </tbody>
+        <tbody>
+          <tr><th class="group" colspan="5" scope="rowgroup">Not in v0.1: work by hand</th></tr>
+          {outside.map(([name, typed]) => (
+            <tr><th scope="row"><a href={`${repo}/blob/main/tasks/${name.replaceAll('_', '-')}-1.json`}>{name}</a></th><td>CADCraft</td>{things.map((k) => <td><Typed state={typed[k]} /></td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="quiet">
+      In the tasks by hand no number can be typed or read. Parts are picked up, turned and snapped into place, by the model and by the
+      {' '}oracle. They are finished and proven, but not part of v0.1, which is frozen.
+    </p>
+  </section>
+
+  {apps.apps.map((a) => (
+    <section id={a.name.toLowerCase()}>
+      <h2>{a.name}</h2>
+      <p>{a.kind}. {a.about}</p>
+      <img src={`/films/${a.picture}-start.jpg`} alt={`${a.name} at the start of the task ${a.picture}`} width="1280" height="720" loading="lazy" />
+      <dl>
+        <div><dt>On screen</dt><dd>{a.has}</dd></div>
+        {things.map((k) => <div><dt>{names[k]}</dt><dd><b>{a[k][0]}.</b> {a[k][1]}</dd></div>)}
+        <div><dt>Graded</dt><dd>{a.graded}</dd></div>
+        <div><dt>Oracle</dt><dd>{a.oracle}</dd></div>
+        <div>
+          <dt>Can be varied</dt>
+          <dd>{a.varies.length > 1 ? <ul>{a.varies.map((v) => <li>{v.charAt(0).toUpperCase() + v.slice(1)}</li>)}</ul> : `${a.varies[0]!.charAt(0).toUpperCase()}${a.varies[0]!.slice(1)}.`}</dd>
+        </div>
+        <div><dt>Build</dt><dd>{a.build}</dd></div>
+        <div>
+          <dt>Tasks</dt>
+          <dd>{templates.filter((t) => t.app === a.name).map((t, i) => <>{i > 0 && ', '}<a href={`/tasks/${t.name}/`}>{t.name}</a></>)}</dd>
+        </div>
+      </dl>
+    </section>
+  ))}
+
+  <section>
+    <h2>Variations are for training only</h2>
+    <p>
+      The benchmark never varies: every model gets the same start, words, size and switches. For training, one template can be made into
+      {' '}thousands of tasks. Each is checked like a benchmark task, and the oracle can sit the test on all of them or on a sample.
+      {' '}<a href={`${repo}#making-tasks`}>How to make them</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  section {
+    scroll-margin-top: 1rem;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 56rem;
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.25rem 1rem;
+  }
+
+  dt {
+    color: var(--quiet);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd ul {
+    margin: 0;
+    padding-left: 1.125rem;
+  }
+
+  img {
+    max-width: 56rem;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--line);
+    box-sizing: border-box;
+  }
+
+  .scroll {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.4375rem 2rem 0.4375rem 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  thead th {
+    font-weight: 600;
+  }
+
+  .group {
+    padding-top: 1.5rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 40rem) {
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+
+    th,
+    td {
+      padding-right: 0.625rem;
+      font-size: 1rem;
+    }
+  }
+</style>

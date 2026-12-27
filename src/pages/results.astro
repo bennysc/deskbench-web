@@ -1,20 +1,34 @@
 ---
+import Legend from '../components/Legend.astro';
+import ScoreChart from '../components/ScoreChart.astro';
 import Trials from '../components/Trials.astro';
 import Base from '../layouts/Base.astro';
-import { countedTrials, repo } from '../lib/site';
+import { repo, runCount } from '../lib/site';
 ---
 
-<Base title="Results" description="The state of DeskBench results: all trials so far, and the baseline that is still to come.">
+<Base title="Results" description="Early DeskBench results: the overall score of each model, every run so far, and the baseline that is still to come.">
   <section>
     <h1>Results</h1>
-    <p class="lede">There is no ranking yet. The {countedTrials} runs below helped us choose and test the tasks, so they can't also be the score.</p>
+    <p class="lede">Early scores from {runCount} runs on the 32 tasks of v0.1. A baseline with the same number of runs for every model comes next.</p>
+  </section>
+
+  <section>
+    <h2>Overall score</h2>
+    <ScoreChart />
+    <h3>How the score is worked out</h3>
+    <ul>
+      <li>For each task, the share of a model's runs that pass. The score is the average over all 32 tasks, so every task weighs the same.</li>
+      <li>Only a pass counts. Failing, giving up and running out of time all count as not passed.</li>
+      <li>A run that broke for technical reasons is left out and repeated.</li>
+      <li>Some tasks were chosen because Sonnet or DeepSeek failed them, which lowers the scores of those two.</li>
+    </ul>
   </section>
 
   <section>
     <h2>Baseline <span class="wip">In progress</span></h2>
     <p>Three clean passes for every model, with the same loop, request, actions and limits. For each model it will show:</p>
     <ul>
-      <li>tasks solved at least once, and solved every time</li>
+      <li>tasks passed at least once, and passed every time</li>
       <li>time, actions, tokens and cost, beside the score and never mixed into it</li>
       <li>the effort level it ran at</li>
     </ul>
@@ -22,26 +36,24 @@ import { countedTrials, repo } from '../lib/site';
   </section>
 
   <section>
-    <h2>Trials so far</h2>
+    <h2>Every run so far</h2>
     <Trials />
+    <h3>What the icons mean</h3>
+    <Legend full />
     <h3>How to read this</h3>
     <ul>
-      <li>One mark is one run. Both tasks of a kind are counted together.</li>
+      <li>One icon is one run. Both tasks of a kind are shown together.</li>
       <li>There are few runs, and not every model tried every task the same number of times.</li>
-      <li>Claude and Gemini models ran in their makers' command-line agents. DeepSeek ran in our own loop over the API. That alone can change results.</li>
-      <li>Runs that broke for technical reasons are left out.</li>
       <li>
-        "Did not finish" means that a run hit a limit before the model was done. We can't tell slow thinking from a stuck program, so these runs
-        aren't counted, and both models here look better than they were:
-        <ul>
-          <li>Gemini 4 Neon: 14 of 24 runs were still open after 25 minutes, our limit. In 8 of them it had made one action at most.</li>
-          <li>
-            Sonnet at maximum effort: 3 of 17 runs. Two used up the longest answer it may give without a single click, and one reached 60
-            minutes, its limit here. It only tried tasks that it mostly failed at normal effort.
-          </li>
-        </ul>
+        Limits: every task has its own number of actions. A run in a maker's command-line agent may also take 60 minutes. It was 25 at first, and runs which that
+        cut off are left out.
       </li>
-      <li>In QGIS, formulas and scripts were switched off. With them on, Sonnet writes a solver and mostly solves <a href="/tasks/estate/">estate</a>.</li>
+      <li>Claude and Gemini models ran in their makers' command-line agents. DeepSeek ran in our own loop over the API. That alone can change results.</li>
+      <li>
+        DeepSeek works on a 1280 x 720 screen, the others on 1920 x 1080. Its API shrinks larger screenshots, and it then misses small targets
+        much more often. Every task is proven at both sizes.
+      </li>
+      <li>In QGIS, scripts and most formulas are switched off. With them on, which isn't part of the score, Sonnet writes a solver and mostly passes <a href="/tasks/estate/">estate</a>.</li>
     </ul>
     <p><a href={`${repo}/blob/main/docs/devlog.md`}>The dev log</a> tells how the tasks were chosen, what was too easy and which bugs were ours.</p>
   </section>

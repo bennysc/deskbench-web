@@ -14,8 +14,9 @@ SITE = Path(__file__).parent.parent
 BENCH = Path(sys.argv[1]).resolve()
 sys.path[:0] = [str(BENCH / "scripts"), str(BENCH / "src")]
 
+from environments import APPS, EVERY, ORACLE, SCREENS, chosen  # noqa: E402
 from export_trials import counted  # noqa: E402
-from gallery import APPS, TAKES  # noqa: E402
+from gallery import TAKES  # noqa: E402
 
 from deskbench.task import public_tasks  # noqa: E402
 
@@ -34,8 +35,9 @@ def main() -> None:
         out.append(
             {
                 "name": name,
-                "app": APPS[mine[0].app],
+                "app": APPS[mine[0].app]["name"],
                 "takes": takes,
+                "typed": chosen(mine)[0][1],
                 "versus": (BENCH / "docs" / "versus" / f"{name}.mp4").exists(),
                 "tasks": [
                     {"id": t.id, "prompt": t.prompt, "steps": len(t.oracle), "limit": t.max_steps, "sha256": frozen[t.id]}
@@ -44,14 +46,17 @@ def main() -> None:
             }
         )
     write("templates.json", out)
+    hand = [t for t in public_tasks() if t.id not in frozen and t.mode.endswith("by-hand")]
+    write("apps.json", {"every": EVERY, "oracle": ORACLE, "screens": SCREENS, "apps": list(APPS.values()), "outside": dict(chosen(hand))})
+    shutil.copy(BENCH / "docs" / "versus" / "pairs.json", SITE / "src" / "data" / "pairs.json")
 
     others = [str(p) for p in BENCH.parent.glob("desk-bench-*") if (p / "runs" / "tries.jsonl").exists()]
-    keep = ("task", "model", "setup", "outcome", "steps", "minutes")
-    trials = [{k: r[k] for k in keep} for r in counted("v0.1", others, late=True)]
+    keep = ("task", "model", "setup", "scored", "outcome", "steps", "minutes")
+    trials = [{k: r[k] for k in keep} for r in counted("v0.1", others)]
     write("trials.json", trials)
 
     for kind in ("films", "versus"):
-        shutil.copytree(BENCH / "docs" / kind, SITE / "public" / kind, dirs_exist_ok=True)
+        shutil.copytree(BENCH / "docs" / kind, SITE / "public" / kind, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.json"))
     shutil.copy(BENCH / "docs" / "roadmap.md", SITE / "src" / "data" / "roadmap.md")
     print(len(out), "templates,", sum(len(t["tasks"]) for t in out), "tasks,", len(trials), "trials")
 

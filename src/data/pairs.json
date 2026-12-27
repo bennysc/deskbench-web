@@ -1,0 +1,194 @@
+{
+ "nest": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "nest-1_cc-opus_20261226-225946-0909ef"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "gave up",
+   "run": "nest-1_deepseek-flash_20261227-061223-10b6e0"
+  }
+ ],
+ "backplane": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "backplane-1_cc-opus_20261226-224618-cfc5ca"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "backplane-1_agy-helium_20261227-051710-af66b1"
+  }
+ ],
+ "workshop": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "workshop-1_cc-opus_20261227-051958-947613"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "workshop-1_agy-helium_20261227-064153-c46452"
+  }
+ ],
+ "wires": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "wires-1_cc-opus_20261227-051806-a554ae"
+  },
+  {
+   "model": "Sonnet 5.6",
+   "outcome": "fail",
+   "run": "wires-1_cc-sonnet_20261226-124428-ff0952"
+  }
+ ],
+ "approved": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "approved-1_cc-opus_20261227-045531-160887"
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "outcome": "fail",
+   "run": "approved-1_agy-neon_20261227-045534-d57b66"
+  }
+ ],
+ "stack": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "stack-1_cc-opus_20261226-231124-920516"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "stack-1_agy-helium_20261227-063527-0f4cc3"
+  }
+ ],
+ "machine": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "machine-1_cc-opus_20261227-045941-b181c7"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "out of time",
+   "run": "machine-1_deepseek-flash_20261227-055948-df3eb8"
+  }
+ ],
+ "resize": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "resize-1_cc-opus_20261227-050646-c82389"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "out of time",
+   "run": "resize-1_deepseek-flash_20261227-052523-1a016e"
+  }
+ ],
+ "atlas": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "atlas-1_cc-opus_20261226-220629-a1900d"
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "outcome": "fail",
+   "run": "atlas-1_agy-neon_20261227-000614-a6702e"
+  }
+ ],
+ "relink": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "relink-1_cc-opus_20261227-050525-c2c339"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "relink-1_agy-helium_20261227-060141-a72bc1"
+  }
+ ],
+ "mitred": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "mitred-1_cc-opus_20261226-225553-065e96"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "mitred-1_agy-helium_20261227-054956-a8d92a"
+  }
+ ],
+ "rust": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "rust-1_cc-opus_20261227-051353-3a3130"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "out of time",
+   "run": "rust-1_deepseek-flash_20261227-053533-5d6163"
+  }
+ ],
+ "index": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "index-1_cc-opus_20261227-045822-de487e"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "out of time",
+   "run": "index-1_deepseek-flash_20261227-055919-ee6c39"
+  }
+ ],
+ "runoff": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "runoff-1_cc-opus_20261227-051125-fb3a4a"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "runoff-1_agy-helium_20261227-061455-fd2346"
+  }
+ ],
+ "masts": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "masts-1_cc-opus_20261227-050251-5c9d7a"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "outcome": "out of time",
+   "run": "masts-1_deepseek-flash_20261227-051418-ae99aa"
+  }
+ ],
+ "estate": [
+  {
+   "model": "Opus 5.6",
+   "outcome": "pass",
+   "run": "estate-1_cc-opus_20261226-221050-9ea4ec"
+  },
+  {
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "estate-1_agy-helium_20261227-053231-742724"
+  }
+ ]
+}

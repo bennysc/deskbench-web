@@ -1,6 +1,7 @@
 ---
 /** One mark per trial. */
-import { hardOf, kinds, lower, marks, models, solved, templates } from '../lib/site';
+import { hardOf, lower, marks, models, passes, templates } from '../lib/site';
+import Legend from './Legend.astro';
 import Marks from './Marks.astro';
 
 interface Props {
@@ -8,11 +9,11 @@ interface Props {
 }
 
 const { hard = false } = Astro.props;
-const share = (name: string) => solved(marks('cc-sonnet', name)) / Math.max(1, marks('cc-sonnet', name).length);
+const share = (name: string) => passes(marks('cc-sonnet', name)) / Math.max(1, marks('cc-sonnet', name).length);
 const rows = templates.filter(({ name }) => !hard || hardOf(name) > 0).sort((a, b) => share(a.name) - share(b.name));
 ---
 
-<p class="legend">{kinds.map(({ key, name }) => <span><i class={key} />{name}</span>)}</p>
+<Legend />
 <div class="scroll" tabindex="0" role="region" aria-label="Trials by task and model">
   <table>
     <thead>
@@ -32,19 +33,6 @@ const rows = templates.filter(({ name }) => !hard || hardOf(name) > 0).sort((a, 
 </div>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-    font-size: 1rem;
-  }
-
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
   .scroll {
     overflow-x: auto;
     margin-bottom: 1rem;

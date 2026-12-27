@@ -1,0 +1,52 @@
+---
+import { kinds } from '../lib/site';
+import Outcome from './Outcome.astro';
+
+interface Props {
+  /** Say what each word means. */
+  full?: boolean;
+}
+
+const { full = false } = Astro.props;
+---
+
+<ul class:list={['legend', { full }]}>
+  {kinds.map(({ key, name, about }) => <li><Outcome kind={key} /><span><b>{name}</b>{full && `: ${about}`}</span></li>)}
+</ul>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    max-width: none;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+  }
+
+  .full {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: inherit;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  li > :global(svg) {
+    align-self: center;
+  }
+
+  b {
+    font-weight: 400;
+  }
+
+  .full b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

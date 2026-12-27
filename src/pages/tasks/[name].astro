@@ -1,8 +1,10 @@
 ---
 import Film from '../../components/Film.astro';
+import Legend from '../../components/Legend.astro';
 import Marks from '../../components/Marks.astro';
+import Typed from '../../components/Typed.astro';
 import Base from '../../layouts/Base.astro';
-import { models, repo, type Template, templates } from '../../lib/site';
+import { apps, models, repo, type Template, templates, versus } from '../../lib/site';
 
 export function getStaticPaths() {
   return templates.map((t, i) => ({
@@ -18,22 +20,35 @@ interface Props {
 }
 
 const { t, before, after } = Astro.props;
+const app = apps.apps.find((a) => a.name === t.app)!;
 ---
 
 <Base title={t.name} description={`${t.app}: ${t.takes}. The request, a film of the oracle, trials and downloads.`}>
   <section>
     <p class="quiet"><a href="/tasks/">Tasks</a> / {t.app}</p>
     <h1>{t.name}</h1>
-    <p class="lede">{t.takes}.</p>
+    <p class="lede">{t.takes}. In {t.app}.</p>
     <Film src={`films/${t.name}`} poster={`films/${t.name}-start`} label={`The oracle on ${t.name}, from the first screenshot to the finished work`} />
     <p class="quiet note">The oracle, our scripted run of {t.tasks[0]!.id}, with the keys and commands it sends. It sits the same test as a model.</p>
   </section>
-  {t.versus && (
-    <section>
-      <h2>Next to two models</h2>
-      <Film src={`versus/${t.name}`} label={`The oracle on ${t.name}, a model that solves it and one that fails, side by side`} />
-    </section>
-  )}
+  <section>
+    <h2>Next to two models</h2>
+    <Film src={`versus/${t.name}`} label={`The oracle and two models on ${t.name}, side by side. ${versus(t.name)}`} />
+    <p class="quiet note">{versus(t.name)} The three are lined up by how much of the work is done.</p>
+  </section>
+  <section>
+    <h2>What the model can use</h2>
+    <dl class="tools">
+      <div><dt>App</dt><dd>{t.app} ({app.kind.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())})</dd></div>
+      <div><dt>Input</dt><dd>{apps.every}</dd></div>
+      <div><dt>On screen</dt><dd>{app.has}</dd></div>
+      <div><dt>Commands</dt><dd><Typed state={t.typed.commands} /> {app.commands[1]}</dd></div>
+      <div><dt>Scripts</dt><dd><Typed state={t.typed.scripts} /> {app.scripts[1]}</dd></div>
+      <div><dt>Positions</dt><dd><Typed state={t.typed.positions} /> {app.positions[1]}</dd></div>
+      <div><dt>The oracle</dt><dd>{apps.oracle} {app.oracle}</dd></div>
+    </dl>
+    <p class="note"><a href={`/apps/#${t.app.toLowerCase()}`}>More about {t.app}, and what can be varied in it</a></p>
+  </section>
   {t.tasks.map((task) => (
     <section>
       <h2>{task.id}</h2>
@@ -49,6 +64,10 @@ const { t, before, after } = Astro.props;
       </p>
     </section>
   ))}
+  <section>
+    <h2>What the icons mean</h2>
+    <Legend full />
+  </section>
   <section class="row ends">
     {before && <a href={`/tasks/${before}/`}>Previous: {before}</a>}
     {after && <a href={`/tasks/${after}/`}>Next: {after}</a>}
@@ -78,6 +97,23 @@ const { t, before, after } = Astro.props;
 
   dd {
     margin: 0;
+  }
+
+  .tools {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 52rem;
+    margin: 0;
+  }
+
+  .tools > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+  }
+
+  .tools dt {
+    line-height: inherit;
   }
 
   .ends {

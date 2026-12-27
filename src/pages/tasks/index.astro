@@ -1,6 +1,7 @@
 ---
+import Typed from '../../components/Typed.astro';
 import Base from '../../layouts/Base.astro';
-import { hardOf, repo, templates } from '../../lib/site';
+import { apps as facts, hardOf, repo, templates } from '../../lib/site';
 
 const apps = [...new Set(templates.map((t) => t.app))];
 ---
@@ -9,6 +10,7 @@ const apps = [...new Set(templates.map((t) => t.app))];
   <section>
     <h1>Tasks</h1>
     <p class="lede">Sixteen kinds of work with two tasks each. Every one tests an ability to see or to reason about space.</p>
+    <p>Everywhere, a model gets the same: {facts.every.charAt(0).toLowerCase() + facts.every.slice(1)} <a href="/apps/">What each app offers, and what is switched off</a></p>
     <p>
       <a href={`${repo}/tree/main/tasks`}>Download the task files</a>, or
       <a href={`${repo}/blob/main/bench/v0.1.json`}>check their fingerprints</a>. Version v0.1 is frozen and will never change.
@@ -17,13 +19,16 @@ const apps = [...new Set(templates.map((t) => t.app))];
   {apps.map((app) => (
     <section>
       <h2>{app}</h2>
+      <dl>
+        {Object.entries(templates.find((t) => t.app === app)!.typed).map(([what, state]) => <div><dt>{what.charAt(0).toUpperCase() + what.slice(1)}</dt><dd><Typed state={state} /></dd></div>)}
+      </dl>
       <ul class="cards">
         {templates.filter((t) => t.app === app).map((t) => (
           <li>
             <img src={`/films/${t.name}-start.jpg`} alt="" width="1280" height="720" loading="lazy" />
             <h3><a href={`/tasks/${t.name}/`}>{t.name}</a></h3>
             <p>{t.takes}</p>
-            {hardOf(t.name) > 0 && <p class="quiet">Sonnet 5.6 mostly fails {hardOf(t.name) === t.tasks.length ? 'both tasks' : 'one of the two tasks'}</p>}
+            {hardOf(t.name) > 0 && <p class="quiet">Sonnet 5.6 mostly doesn't pass {hardOf(t.name) === t.tasks.length ? 'both tasks' : 'one of the two tasks'}</p>}
           </li>
         ))}
       </ul>
@@ -32,6 +37,26 @@ const apps = [...new Set(templates.map((t) => t.app))];
 </Base>
 
 <style>
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0 0 1.5rem;
+  }
+
+  dl > div {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  dt {
+    color: var(--quiet);
+  }
+
+  dd {
+    margin: 0;
+  }
+
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));

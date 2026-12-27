@@ -1,0 +1,308 @@
+---
+/** Overall score against time or actions. Dots and labels are plain HTML, so the text stays readable on a phone. */
+import { scores, taskIds } from '../lib/site';
+
+const all = scores.filter((s) => s.tasks === taskIds.length);
+const partly = scores.filter((s) => s.tasks < taskIds.length);
+
+function axis(most: number) {
+  const step = [1, 2, 5, 10, 20, 25, 50, 100].find((s) => most / s <= 5.5)!;
+  const end = Math.ceil((most * 1.08) / step) * step;
+  return { end, ticks: Array.from({ length: end / step + 1 }, (_, i) => i * step) };
+}
+const axes = [
+  { key: 'minutes' as const, button: 'Minutes', name: 'Average minutes per run', ...axis(Math.max(...all.map((s) => s.minutes))) },
+  { key: 'actions' as const, button: 'Actions', name: 'Average actions per run', ...axis(Math.max(...all.map((s) => s.actions))) },
+];
+const place = (s: (typeof all)[number]) =>
+  axes.map(({ key, end }) => `--${key}: ${((s[key] / end) * 100).toFixed(2)}%`).join('; ') + `; --score: ${s.score.toFixed(2)}%`;
+const n = (x: number) => (x < 9.95 ? x.toFixed(1) : x.toFixed(0));
+---
+
+<div class="chart" data-x="minutes">
+  <div class="top">
+    <ul class="how">
+      <li><i class="agent"></i>In the maker's own command-line agent</li>
+      <li><i class="loop"></i>In our loop, over the API</li>
+    </ul>
+    <div class="switch" role="group" aria-label="What to compare the score with">
+      {axes.map(({ key, button }, i) => <button type="button" data-axis={key} aria-pressed={i === 0 ? 'true' : 'false'}>{button}</button>)}
+    </div>
+  </div>
+  <p class="yname">Score: share of runs passed, averaged over the tasks</p>
+  <div class="plot">
+    {[0, 25, 50, 75, 100].map((y) => <div class="line" style={`bottom: ${y}%`}><span>{y}%</span></div>)}
+    {axes.map(({ key, end, ticks }) => ticks.map((x) => <span class="tick" data-for={key} style={`left: ${(x / end) * 100}%`}>{x}</span>))}
+    {all.map((s) => (
+      <button type="button" class:list={['dot', s.how]} style={place(s)}>
+        <span class="name">{s.name}</span>
+        <span class="tip">
+          <b>{s.name}</b>
+          <span>Score {Math.round(s.score)}%</span>
+          <span>{n(s.minutes)} minutes and {n(s.actions)} actions per run</span>
+          <span>{s.runs} runs on {s.tasks} tasks</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  {axes.map(({ key, name }) => <p class="xname" data-for={key}>{name}</p>)}
+</div>
+<details>
+  <summary>The same as a table</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Score, time and actions of every model">
+    <table>
+      <thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Minutes per run</th><th scope="col">Actions per run</th><th scope="col">Runs</th></tr></thead>
+      <tbody>
+        {[...all].sort((a, b) => b.score - a.score).map((s) => (
+          <tr><th scope="row">{s.name}</th><td>{Math.round(s.score)}%</td><td>{n(s.minutes)}</td><td>{n(s.actions)}</td><td>{s.runs}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</details>
+{partly.length > 0 && (
+  <p class="quiet">Not in the chart, because {partly.length > 1 ? 'they have' : 'it has'} not tried every task: {partly.map((s) => `${s.name} (${s.tasks} of ${taskIds.length})`).join(', ')}.</p>
+)}
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('.chart')) {
+    const buttons = chart.querySelectorAll<HTMLButtonElement>('[data-axis]');
+    for (const button of buttons)
+      button.addEventListener('click', () => {
+        chart.dataset.x = button.dataset.axis!;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+      });
+  }
+</script>
+
+<style>
+  .chart {
+    max-width: 60rem;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .how {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+  }
+
+  .how li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .how i {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--blue);
+  }
+
+  .how .agent,
+  .dot.agent::before {
+    border-radius: 50%;
+  }
+
+  .switch {
+    display: flex;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .switch button {
+    padding: 0.375rem 0.875rem;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem / 1.3 var(--sans);
+    cursor: pointer;
+  }
+
+  .switch button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .yname,
+  .xname {
+    margin: 0;
+    color: var(--quiet);
+    font-size: 1rem;
+  }
+
+  .xname {
+    max-width: none;
+    margin: 2.25rem 0.5rem 1rem 3.25rem;
+    text-align: center;
+  }
+
+  .plot {
+    position: relative;
+    height: clamp(16rem, 34vw, 24rem);
+    margin: 1rem 0.5rem 0 3.25rem;
+  }
+
+  .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .line span {
+    position: absolute;
+    right: 100%;
+    margin-right: 0.625rem;
+    transform: translateY(-50%);
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+
+  .tick {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    transform: translateX(-50%);
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+
+  .chart[data-x='minutes'] [data-for='actions'],
+  .chart[data-x='actions'] [data-for='minutes'] {
+    display: none;
+  }
+
+  .dot {
+    --x: var(--minutes);
+    position: absolute;
+    left: var(--x);
+    bottom: var(--score);
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0 0 -0.875rem -0.875rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 600 1.0625rem / 1.2 var(--sans);
+    cursor: default;
+    transition: left 0.35s;
+  }
+
+  .chart[data-x='actions'] .dot {
+    --x: var(--actions);
+  }
+
+  .dot::before {
+    content: '';
+    position: absolute;
+    inset: 0.4375rem;
+    background: var(--blue);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+
+  .name {
+    position: absolute;
+    left: 50%;
+    bottom: 1.625rem;
+    transform: translateX(-50%);
+    padding: 0 0.25rem;
+    background: var(--paper);
+    white-space: nowrap;
+  }
+
+  .tip {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 1.75rem;
+    transform: translateX(-50%);
+    display: none;
+    width: max-content;
+    max-width: 15rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .tip > * {
+    display: block;
+  }
+
+  .dot:hover,
+  .dot:focus-visible {
+    z-index: 3;
+  }
+
+  .dot:hover .tip,
+  .dot:focus .tip {
+    display: block;
+  }
+
+  details {
+    margin-bottom: 1rem;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    margin: 0.75rem 0;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 1.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      transition: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .switch {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dot::before,
+    .how i {
+      background: CanvasText;
+    }
+  }
+</style>

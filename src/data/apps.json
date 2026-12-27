@@ -1,0 +1,183 @@
+{
+ "every": "Screenshots, a mouse and a keyboard: click, double-click, move, drag, scroll, type, press keys, wait. No files, no web, and no other view into the app.",
+ "oracle": "The oracle works under the same switches, with the same actions. It never types the name of a command. Unlike a model, it knows the answer and where every button is.",
+ "screens": "Every task is proven at 1920 x 1080 and at 1280 x 720. DeepSeek works on the smaller screen, all other models on the larger.",
+ "apps": [
+  {
+   "name": "CADCraft",
+   "kind": "2D drawing",
+   "about": "A drawing program in the style of AutoCAD, with toolbars, a properties panel and a command line.",
+   "build": "Built from source at commit 541382b. Our two switches are the only changes, and both are off by default.",
+   "picture": "nest",
+   "has": "Toolbars, menus, dialogs, layers, the properties panel, copy and paste, zoom, and snapping to corners and centres.",
+   "commands": [
+    "On or off",
+    "Command names on the command line. Off, the line only takes answers to a tool's questions."
+   ],
+   "scripts": [
+    "Goes with commands",
+    "LISP, script files and formulas. Models write whole solvers in LISP."
+   ],
+   "positions": [
+    "On or off",
+    "Coordinates, distances and angles as numbers. Off, they can't be typed and aren't shown anywhere, and only the tools to draw, edit and look are on. Parts are picked up, turned and snapped into place."
+   ],
+   "graded": "Every shape in the drawing, to 0.01 mm unless the request says otherwise.",
+   "oracle": "Clicks shapes and toolbar buttons and types distances. With positions off it has a second table: it picks up a corner and clicks the corner it belongs on, and types no number at all.",
+   "varies": [
+    "sizes, shapes and counts",
+    "where the work lies in the drawing",
+    "how places and sizes are put into words",
+    "the zoom at the start",
+    "six screen sizes, and 100, 125 or 150% scaling",
+    "the size and place of the window",
+    "new requests while the work goes on",
+    "typed commands and typed positions, on or off"
+   ]
+  },
+  {
+   "name": "SolidCraft",
+   "kind": "3D modelling",
+   "about": "A program for solid parts in the style of Fusion, with sketches, features, a history and parameters.",
+   "build": "Version 0.73.0 as released. The assistant, update checks and usage statistics are off, by the app's own settings.",
+   "picture": "resize",
+   "has": "The ribbon, dialogs, sketches, named parameters with formulas, the list of parts, the history and a view that turns.",
+   "commands": [
+    "Always on",
+    "A search that runs one command by its name. It can't compute, so it is no shortcut."
+   ],
+   "scripts": [
+    "Not in this app",
+    "Parameters take formulas, which some tasks ask for."
+   ],
+   "positions": [
+    "Always on",
+    "Distances and angles are typed into dialogs."
+   ],
+   "graded": "Each solid: volume, centre, faces and place. Parts with a parameter are rebuilt at sizes the model never saw.",
+   "oracle": "Picks parts from the list and buttons from the ribbon, and types values into the dialogs.",
+   "varies": [
+    "shapes, sizes and the arrangement of parts"
+   ]
+  },
+  {
+   "name": "MaterialCraft",
+   "kind": "Image and material graphs",
+   "about": "A node editor for textures in the style of Substance Designer. Pictures flow through nodes that shift, turn and blend.",
+   "build": "Version 0.5.0 as released.",
+   "picture": "relink",
+   "has": "The node graph, the settings of every node, the library, and the 2D and 3D previews.",
+   "commands": [
+    "Not in this app",
+    "Everything is a button, a menu or a node."
+   ],
+   "scripts": [
+    "Always on",
+    "Function nodes work as in the app. There is no text to program in."
+   ],
+   "positions": [
+    "Always on",
+    "Shifts and angles are typed into a node's settings or set with sliders."
+   ],
+   "graded": "The picture that comes out, compared with the goal field by field. How the graph looks doesn't matter.",
+   "oracle": "Drags wires from node to node and types values into a node's settings.",
+   "varies": [
+    "shapes, the order of the steps and the layout of the graph"
+   ]
+  },
+  {
+   "name": "QCAD",
+   "kind": "2D drawing",
+   "about": "The open-source edition of a long-lived drawing program, with its own way to select, move and turn.",
+   "build": "Version 3.33.1, built from source. Our one change is the switch for scripts.",
+   "picture": "rust",
+   "has": "Tool panels, menus, dialogs, snaps, the property editor and the command line.",
+   "commands": [
+    "Always on",
+    "The command line takes names as well as coordinates. The oracle uses it for coordinates only."
+   ],
+   "scripts": [
+    "On or off",
+    "The script console, and programs typed into number fields. Off in every benchmark task; sums still work."
+   ],
+   "positions": [
+    "Always on",
+    "Coordinates on the command line, values in fields."
+   ],
+   "graded": "Every shape in the drawing, to 0.01 mm.",
+   "oracle": "Clicks a part, a tool and the command line, and types the distance or the angle.",
+   "varies": [
+    "shapes, sizes and the sheet",
+    "scripts, on or off"
+   ]
+  },
+  {
+   "name": "RustGIS",
+   "kind": "Maps",
+   "about": "A map program in the style of ArcGIS Pro, with layers, attribute tables and a ribbon.",
+   "build": "Version 0.12.0 as released.",
+   "picture": "index",
+   "has": "The map, the list of layers, the attribute table, selection tools and zoom.",
+   "commands": [
+    "Always on",
+    "A search that runs one command by its name. It can't compute."
+   ],
+   "scripts": [
+    "Not in this app",
+    "Its SQL needs a program that isn't installed here."
+   ],
+   "positions": [
+    "Always on",
+    "The tasks ask for entries in a table, not for places."
+   ],
+   "graded": "Every value in every table, and that nothing else on the map was changed.",
+   "oracle": "Opens the table of a layer and types each value into its cell.",
+   "varies": [
+    "the landscape, the sheets and the names"
+   ]
+  },
+  {
+   "name": "QGIS",
+   "kind": "Maps",
+   "about": "The best-known open-source map program.",
+   "build": "Version 3.34 from Ubuntu. A small library of ours switches off the functions that amount to a programming language.",
+   "picture": "masts",
+   "has": "The map, the list of layers, the attribute table, selection tools, zoom, and field expressions with sums, text and CASE.",
+   "commands": [
+    "Always on",
+    "A search that finds menu entries, layers and settings."
+   ],
+   "scripts": [
+    "On or off",
+    "Python, layers made with SQL, and expression functions that loop or work out geometry. Off in every benchmark task: with them on, a model wrote a line of sight solver in the field calculator."
+   ],
+   "positions": [
+    "Always on",
+    "The tasks ask for entries in a table, not for places."
+   ],
+   "graded": "Every value in every table, and that nothing else on the map was changed.",
+   "oracle": "Opens the table of a layer and fills the column with one CASE expression.",
+   "varies": [
+    "the landscape, the places and the shapes",
+    "scripts, on or off"
+   ]
+  }
+ ],
+ "outside": {
+  "brackets": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "off"
+  },
+  "nest_by_hand": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "off"
+  },
+  "panes": {
+   "commands": "off",
+   "scripts": "off",
+   "positions": "off"
+  }
+ }
+}

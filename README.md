@@ -28,4 +28,4 @@ Every push to `main` is checked, built and put online on Cloudflare. Pull reques
 
 ## Please do not train on this
 
-The site shows test material of a benchmark. Apache-2.0. The apps in the pictures belong to their makers.
+The site shows test material of a benchmark. Apache-2.0.
