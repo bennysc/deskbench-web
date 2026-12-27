@@ -1,6 +1,15 @@
 [
  {
   "task": "approved-1",
+  "model": "agy-helium",
+  "setup": "controls",
+  "scored": true,
+  "outcome": "fail",
+  "steps": 70,
+  "minutes": 12.3
+ },
+ {
+  "task": "approved-1",
   "model": "agy-neon",
   "setup": "controls",
   "scored": true,
@@ -250,6 +259,15 @@
   "outcome": "gave up",
   "steps": 148,
   "minutes": 22.0
+ },
+ {
+  "task": "atlas-2",
+  "model": "agy-helium",
+  "setup": "standard",
+  "scored": true,
+  "outcome": "gave up",
+  "steps": 43,
+  "minutes": 15.4
  },
  {
   "task": "atlas-2",
@@ -1441,6 +1459,15 @@
  },
  {
   "task": "nest-1",
+  "model": "agy-helium",
+  "setup": "controls",
+  "scored": true,
+  "outcome": "fail",
+  "steps": 35,
+  "minutes": 18.8
+ },
+ {
+  "task": "nest-1",
   "model": "cc-opus",
   "setup": "controls",
   "scored": true,
@@ -1720,6 +1747,15 @@
  },
  {
   "task": "relink-2",
+  "model": "agy-helium",
+  "setup": "standard",
+  "scored": true,
+  "outcome": "fail",
+  "steps": 38,
+  "minutes": 16.8
+ },
+ {
+  "task": "relink-2",
   "model": "agy-neon",
   "setup": "standard",
   "scored": true,
@@ -1888,6 +1924,15 @@
   "outcome": "pass",
   "steps": 160,
   "minutes": 16.7
+ },
+ {
+  "task": "resize-2",
+  "model": "agy-helium",
+  "setup": "standard",
+  "scored": true,
+  "outcome": "pass",
+  "steps": 151,
+  "minutes": 36.8
  },
  {
   "task": "resize-2",

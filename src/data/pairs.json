@@ -6,9 +6,9 @@
    "run": "nest-1_cc-opus_20261226-225946-0909ef"
   },
   {
-   "model": "DeepSeek V4.1 Flash",
-   "outcome": "gave up",
-   "run": "nest-1_deepseek-flash_20261227-061223-10b6e0"
+   "model": "Gemini Helium",
+   "outcome": "fail",
+   "run": "nest-1_agy-helium_20261227-071511-2e3c6a"
   }
  ],
  "backplane": [
@@ -54,9 +54,9 @@
    "run": "approved-1_cc-opus_20261227-045531-160887"
   },
   {
-   "model": "Gemini 4 Neon",
+   "model": "Gemini Helium",
    "outcome": "fail",
-   "run": "approved-1_agy-neon_20261227-045534-d57b66"
+   "run": "approved-1_agy-helium_20261227-071511-a6b84b"
   }
  ],
  "stack": [
