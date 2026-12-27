@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check && tsc --noEmit",
-    "sync": "uv run --project ../desk-bench --with imageio-ffmpeg --with pillow python scripts/sync.py ../desk-bench"
+    "sync": "uv run --project ../desk-bench --with imageio-ffmpeg --with pillow --with numpy --with scipy python scripts/sync.py ../desk-bench"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

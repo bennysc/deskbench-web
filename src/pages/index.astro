@@ -26,14 +26,14 @@ const first = compared[0]!;
   </section>
 
   <section>
-    <h2>The same task, done by our solution and two models</h2>
+    <h2>The same task, done by the oracle and two models</h2>
     <div class="pick" role="group" aria-label="Choose a task">
       {compared.map((t, i) => (
         <button type="button" data-name={t.name} data-takes={`${t.app}: ${lower(t.takes)}.`} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>
       ))}
     </div>
     <p id="takes" aria-live="polite">{first.app}: {lower(first.takes)}.</p>
-    <Film id="compare" src={`versus/${first.name}`} label="Our solution, a model that solves the task and one that fails, side by side, with their progress" />
+    <Film id="compare" src={`versus/${first.name}`} label="The oracle, a model that solves the task and one that fails, side by side, with their progress" />
     <p class="quiet note">
       Built from the runs' own screenshots. The three are lined up by how much of the work is done, so whoever is ahead
       waits. The runs shown are single trials.
@@ -45,11 +45,11 @@ const first = compared[0]!;
     <div class="grid">
       <div>
         <h3>Made in one go</h3>
-        <p>One small program gives the request, the goal, the grader and a solution with mouse and keyboard. They can't disagree.</p>
+        <p>One small program gives the request, the goal, the grader and an oracle: a scripted run with mouse and keyboard. They can't disagree.</p>
       </div>
       <div>
         <h3>Proven solvable</h3>
-        <p>Our solution sits the same test as a model, at two screen sizes, and has to be perfect.</p>
+        <p>The oracle sits the same test as a model, at two screen sizes, and has to be perfect.</p>
       </div>
       <div>
         <h3>One right answer</h3>
