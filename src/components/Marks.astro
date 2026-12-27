@@ -1,23 +1,27 @@
 ---
-import { type Kind, solved } from '../lib/site';
+import { late, marks, solved } from '../lib/site';
 
 interface Props {
-  list: Kind[];
+  model: string;
+  /** A task or a template. */
+  name: string;
 }
 
-const { list } = Astro.props;
+const { model, name } = Astro.props;
+const list = marks(model, name);
+const stopped = late(model, name);
 ---
 
 {
-  list.length ? (
+  list.length > 0 && (
     <>
       <span class="marks" aria-hidden="true">{list.map((m) => <i class={m} />)}</span>
       <span class="count">{solved(list)} of {list.length}</span>
     </>
-  ) : (
-    <span class="count">not run</span>
   )
 }
+{stopped > 0 && <span class="count late">{stopped} out of time</span>}
+{!list.length && !stopped && <span class="count">not run</span>}
 
 <style>
   .marks {
@@ -32,5 +36,9 @@ const { list } = Astro.props;
     color: var(--quiet);
     font-size: 0.9375rem;
     white-space: nowrap;
+  }
+
+  .late {
+    display: block;
   }
 </style>

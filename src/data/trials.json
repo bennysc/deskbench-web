@@ -113,6 +113,38 @@
  },
  {
   "task": "atlas-1",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "wrong result",
+  "steps": 31,
+  "minutes": 19.0
+ },
+ {
+  "task": "atlas-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 95,
+  "minutes": 6.2
+ },
+ {
+  "task": "atlas-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 97,
+  "minutes": 7.9
+ },
+ {
+  "task": "atlas-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 92,
+  "minutes": 5.6
+ },
+ {
+  "task": "atlas-1",
   "model": "cc-sonnet",
   "setup": "standard",
   "outcome": "gave up",
@@ -137,6 +169,22 @@
  },
  {
   "task": "atlas-1",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 95,
+  "minutes": 45.0
+ },
+ {
+  "task": "atlas-1",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 79,
+  "minutes": 51.7
+ },
+ {
+  "task": "atlas-1",
   "model": "deepseek-flash",
   "setup": "standard",
   "outcome": "gave up",
@@ -150,6 +198,46 @@
   "outcome": "ran out of turns",
   "steps": 170,
   "minutes": 30.1
+ },
+ {
+  "task": "atlas-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 10,
+  "minutes": 25.6
+ },
+ {
+  "task": "atlas-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 32,
+  "minutes": 25.5
+ },
+ {
+  "task": "atlas-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 93,
+  "minutes": 13.0
+ },
+ {
+  "task": "atlas-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 117,
+  "minutes": 13.2
+ },
+ {
+  "task": "atlas-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 50,
+  "minutes": 6.1
  },
  {
   "task": "atlas-2",
@@ -190,6 +278,46 @@
   "outcome": "gave up",
   "steps": 131,
   "minutes": 43.1
+ },
+ {
+  "task": "backplane-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 57,
+  "minutes": 18.8
+ },
+ {
+  "task": "backplane-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 57,
+  "minutes": 22.7
+ },
+ {
+  "task": "backplane-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 52,
+  "minutes": 4.4
+ },
+ {
+  "task": "backplane-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 65,
+  "minutes": 4.5
+ },
+ {
+  "task": "backplane-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 65,
+  "minutes": 3.4
  },
  {
   "task": "backplane-1",
@@ -238,6 +366,14 @@
   "outcome": "gave up",
   "steps": 1,
   "minutes": 3.4
+ },
+ {
+  "task": "backplane-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 57,
+  "minutes": 12.6
  },
  {
   "task": "backplane-1",
@@ -321,6 +457,46 @@
  },
  {
   "task": "estate-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 18,
+  "minutes": 8.0
+ },
+ {
+  "task": "estate-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 17,
+  "minutes": 9.2
+ },
+ {
+  "task": "estate-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 42,
+  "minutes": 9.4
+ },
+ {
+  "task": "estate-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 48,
+  "minutes": 9.0
+ },
+ {
+  "task": "estate-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 30,
+  "minutes": 11.4
+ },
+ {
+  "task": "estate-1",
   "model": "cc-sonnet",
   "setup": "controls",
   "outcome": "gave up",
@@ -369,6 +545,22 @@
  },
  {
   "task": "estate-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 35,
+  "minutes": 22.8
+ },
+ {
+  "task": "estate-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 50,
+  "minutes": 11.5
+ },
+ {
+  "task": "estate-1",
   "model": "deepseek-flash",
   "setup": "controls",
   "outcome": "wrong result",
@@ -382,6 +574,46 @@
   "outcome": "gave up",
   "steps": 99,
   "minutes": 13.4
+ },
+ {
+  "task": "estate-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 19,
+  "minutes": 4.9
+ },
+ {
+  "task": "estate-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 21,
+  "minutes": 9.1
+ },
+ {
+  "task": "estate-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 74,
+  "minutes": 9.7
+ },
+ {
+  "task": "estate-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "gave up",
+  "steps": 29,
+  "minutes": 6.2
+ },
+ {
+  "task": "estate-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 50,
+  "minutes": 6.0
  },
  {
   "task": "estate-2",
@@ -486,6 +718,14 @@
   "outcome": "solved",
   "steps": 59,
   "minutes": 14.8
+ },
+ {
+  "task": "index-1",
+  "model": "cc-sonnet",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 8,
+  "minutes": 25.2
  },
  {
   "task": "index-1",
@@ -729,6 +969,46 @@
  },
  {
   "task": "mitred-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 0,
+  "minutes": 25.1
+ },
+ {
+  "task": "mitred-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 0,
+  "minutes": 25.1
+ },
+ {
+  "task": "mitred-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 55,
+  "minutes": 5.3
+ },
+ {
+  "task": "mitred-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 76,
+  "minutes": 10.6
+ },
+ {
+  "task": "mitred-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "gave up",
+  "steps": 10,
+  "minutes": 5.8
+ },
+ {
+  "task": "mitred-1",
   "model": "cc-sonnet",
   "setup": "controls",
   "outcome": "gave up",
@@ -753,6 +1033,14 @@
  },
  {
   "task": "mitred-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 59,
+  "minutes": 13.6
+ },
+ {
+  "task": "mitred-1",
   "model": "deepseek-flash",
   "setup": "controls",
   "outcome": "gave up",
@@ -766,6 +1054,46 @@
   "outcome": "gave up",
   "steps": 131,
   "minutes": 27.0
+ },
+ {
+  "task": "mitred-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 0,
+  "minutes": 25.1
+ },
+ {
+  "task": "mitred-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 1,
+  "minutes": 25.1
+ },
+ {
+  "task": "mitred-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 88,
+  "minutes": 18.2
+ },
+ {
+  "task": "mitred-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 83,
+  "minutes": 12.8
+ },
+ {
+  "task": "mitred-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "gave up",
+  "steps": 12,
+  "minutes": 11.0
  },
  {
   "task": "mitred-2",
@@ -809,6 +1137,46 @@
  },
  {
   "task": "nest-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 0,
+  "minutes": 25.1
+ },
+ {
+  "task": "nest-1",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 1,
+  "minutes": 25.1
+ },
+ {
+  "task": "nest-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 36,
+  "minutes": 10.2
+ },
+ {
+  "task": "nest-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 61,
+  "minutes": 12.0
+ },
+ {
+  "task": "nest-1",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 81,
+  "minutes": 8.0
+ },
+ {
+  "task": "nest-1",
   "model": "cc-sonnet",
   "setup": "controls",
   "outcome": "gave up",
@@ -849,6 +1217,14 @@
  },
  {
   "task": "nest-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 80,
+  "minutes": 38.2
+ },
+ {
+  "task": "nest-1",
   "model": "deepseek-flash",
   "setup": "controls",
   "outcome": "gave up",
@@ -870,6 +1246,38 @@
   "outcome": "gave up",
   "steps": 63,
   "minutes": 26.1
+ },
+ {
+  "task": "nest-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 1,
+  "minutes": 25.1
+ },
+ {
+  "task": "nest-2",
+  "model": "agy-neon",
+  "setup": "controls",
+  "outcome": "out of time",
+  "steps": 0,
+  "minutes": 25.1
+ },
+ {
+  "task": "nest-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 57,
+  "minutes": 17.7
+ },
+ {
+  "task": "nest-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "gave up",
+  "steps": 1,
+  "minutes": 2.4
  },
  {
   "task": "nest-2",
@@ -985,6 +1393,46 @@
  },
  {
   "task": "relink-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 29,
+  "minutes": 11.7
+ },
+ {
+  "task": "relink-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 24,
+  "minutes": 8.6
+ },
+ {
+  "task": "relink-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 17,
+  "minutes": 1.7
+ },
+ {
+  "task": "relink-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 17,
+  "minutes": 1.6
+ },
+ {
+  "task": "relink-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 21,
+  "minutes": 2.3
+ },
+ {
+  "task": "relink-2",
   "model": "cc-sonnet",
   "setup": "standard",
   "outcome": "gave up",
@@ -1006,6 +1454,22 @@
   "outcome": "gave up",
   "steps": 10,
   "minutes": 6.8
+ },
+ {
+  "task": "relink-2",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 17,
+  "minutes": 3.6
+ },
+ {
+  "task": "relink-2",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 17,
+  "minutes": 6.1
  },
  {
   "task": "relink-2",
@@ -1273,6 +1737,46 @@
  },
  {
   "task": "stack-1",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 66,
+  "minutes": 25.2
+ },
+ {
+  "task": "stack-1",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 7,
+  "minutes": 25.1
+ },
+ {
+  "task": "stack-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 48,
+  "minutes": 8.4
+ },
+ {
+  "task": "stack-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 51,
+  "minutes": 7.7
+ },
+ {
+  "task": "stack-1",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 87,
+  "minutes": 6.1
+ },
+ {
+  "task": "stack-1",
   "model": "cc-sonnet",
   "setup": "standard",
   "outcome": "gave up",
@@ -1294,6 +1798,62 @@
   "outcome": "gave up",
   "steps": 42,
   "minutes": 5.1
+ },
+ {
+  "task": "stack-1",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 81,
+  "minutes": 17.3
+ },
+ {
+  "task": "stack-1",
+  "model": "cc-sonnet-max",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 91,
+  "minutes": 53.9
+ },
+ {
+  "task": "stack-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 98,
+  "minutes": 25.1
+ },
+ {
+  "task": "stack-2",
+  "model": "agy-neon",
+  "setup": "standard",
+  "outcome": "out of time",
+  "steps": 83,
+  "minutes": 25.1
+ },
+ {
+  "task": "stack-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 66,
+  "minutes": 15.2
+ },
+ {
+  "task": "stack-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 52,
+  "minutes": 11.1
+ },
+ {
+  "task": "stack-2",
+  "model": "cc-opus",
+  "setup": "standard",
+  "outcome": "solved",
+  "steps": 53,
+  "minutes": 10.1
  },
  {
   "task": "stack-2",

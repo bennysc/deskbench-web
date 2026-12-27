@@ -33,7 +33,9 @@ export { templates, trials };
 export const templateOf = (task: string) => task.replace(/-\d+$/, '');
 
 // The two QGIS templates belong to the setup without formulas and scripts, so runs with them on are not counted here.
-const counted = trials.filter((t) => !(['masts', 'estate'].includes(templateOf(t.task)) && t.setup === 'standard'));
+const shown = trials.filter((t) => !(['masts', 'estate'].includes(templateOf(t.task)) && t.setup === 'standard'));
+// Our time limit stopped the others, so they say little about the model. They are shown, but not counted.
+const counted = shown.filter((t) => t.outcome !== 'out of time');
 
 /** Every model that has at least one counted trial, in a fixed order. */
 export const models = Object.entries(names)
@@ -45,6 +47,10 @@ export function marks(model: string, name: string): Kind[] {
   const runs = counted.filter((t) => t.model === model && (t.task === name || templateOf(t.task) === name));
   return kinds.flatMap(({ key }) => runs.filter((r) => kindOf[r.outcome] === key).map(() => key));
 }
+
+/** How many runs of a model on a task or template our time limit stopped. */
+export const late = (model: string, name: string) =>
+  shown.filter((t) => t.model === model && t.outcome === 'out of time' && (t.task === name || templateOf(t.task) === name)).length;
 
 export const solved = (list: Kind[]) => list.filter((m) => m === 'solved').length;
 /** Tasks that Sonnet solved in fewer than half of its trials. */

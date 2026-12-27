@@ -23,7 +23,7 @@ const rows = templates.filter(({ name }) => !hard || hardOf(name) > 0).sort((a, 
         rows.map(({ name, app, takes }) => (
           <tr>
             <th scope="row"><a href={`/tasks/${name}/`}>{name}</a> <small>{app}: {lower(takes)}</small></th>
-            {models.map(({ id }) => <td><Marks list={marks(id, name)} /></td>)}
+            {models.map(({ id }) => <td><Marks model={id} name={name} /></td>)}
           </tr>
         ))
       }

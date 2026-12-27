@@ -2,7 +2,7 @@
 import Film from '../../components/Film.astro';
 import Marks from '../../components/Marks.astro';
 import Base from '../../layouts/Base.astro';
-import { marks, models, repo, type Template, templates } from '../../lib/site';
+import { models, repo, type Template, templates } from '../../lib/site';
 
 export function getStaticPaths() {
   return templates.map((t, i) => ({
@@ -41,7 +41,7 @@ const { t, before, after } = Astro.props;
       <dl>
         <div><dt>Our solution</dt><dd>{task.steps} actions</dd></div>
         <div><dt>Limit</dt><dd>{task.limit} actions</dd></div>
-        {models.map(({ id, name }) => <div><dt>{name}</dt><dd><Marks list={marks(id, task.id)} /></dd></div>)}
+        {models.map(({ id, name }) => <div><dt>{name}</dt><dd><Marks model={id} name={task.id} /></dd></div>)}
       </dl>
       <p>
         <a href={`${repo}/blob/main/tasks/${task.id}.json`}>Task file</a>

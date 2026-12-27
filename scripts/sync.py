@@ -47,7 +47,7 @@ def main() -> None:
 
     others = [str(p) for p in BENCH.parent.glob("desk-bench-*") if (p / "runs" / "tries.jsonl").exists()]
     keep = ("task", "model", "setup", "outcome", "steps", "minutes")
-    trials = [{k: r[k] for k in keep} for r in counted("v0.1", others)]
+    trials = [{k: r[k] for k in keep} for r in counted("v0.1", others, late=True)]
     write("trials.json", trials)
 
     for kind in ("films", "versus"):
