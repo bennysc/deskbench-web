@@ -31,11 +31,16 @@ import { countedTrials, repo } from '../lib/site';
       <li>Claude and Gemini models ran in their makers' command-line agents. DeepSeek ran in our own loop over the API. That alone can change results.</li>
       <li>Runs that broke for technical reasons are left out.</li>
       <li>
-        Gemini 4 Neon looks better here than it was. In 14 of its 24 runs it had not finished after 25 minutes, our limit, and in 8 of
-        those it had made one action at most. We can't tell slow thinking from a stuck program, so those runs are marked
-        "out of time" and not counted. Most were tasks about fitting shapes.
+        "Did not finish" means that a run hit a limit before the model was done. We can't tell slow thinking from a stuck program, so these runs
+        aren't counted, and both models here look better than they were:
+        <ul>
+          <li>Gemini 4 Neon: 14 of 24 runs were still open after 25 minutes, our limit. In 8 of them it had made one action at most.</li>
+          <li>
+            Sonnet at maximum effort: 3 of 17 runs. Two used up the longest answer it may give without a single click, and one reached 60
+            minutes, its limit here. It only tried tasks that it mostly failed at normal effort.
+          </li>
+        </ul>
       </li>
-      <li>Sonnet at maximum effort had 60 minutes, and only tried tasks that it mostly failed at normal effort.</li>
       <li>In QGIS, formulas and scripts were switched off. With them on, Sonnet writes a solver and mostly solves <a href="/tasks/estate/">estate</a>.</li>
     </ul>
     <p><a href={`${repo}/blob/main/docs/devlog.md`}>The dev log</a> tells how the tasks were chosen, what was too easy and which bugs were ours.</p>

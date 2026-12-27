@@ -20,7 +20,7 @@ const stopped = late(model, name);
     </>
   )
 }
-{stopped > 0 && <span class="count late">{stopped} out of time</span>}
+{stopped > 0 && <span class="count late">{stopped} did not finish</span>}
 {!list.length && !stopped && <span class="count">not run</span>}
 
 <style>

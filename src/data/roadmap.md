@@ -44,6 +44,8 @@ Today you build each app's image yourself, and some take long. The aim: one comm
 The runs so far chose tasks. They are not scores.
 
 - [ ] Three clean passes over the API, same loop, same limits, for every model. Both "solved at least once" and "solved every time" are reported.
+- [ ] Settle before the first run how a run counts that hits a limit unfinished. Such runs can't just disappear: they were mostly on the
+      hardest tasks.
 - [ ] A separate table for command-line agents, which bring their own instructions. The two are never mixed.
 - [ ] Time, tokens and cost beside every result, and the effort level always stated. At its highest effort, Sonnet solved tasks it had
       given up on every time before.

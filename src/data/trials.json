@@ -203,7 +203,7 @@
   "task": "atlas-2",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 10,
   "minutes": 25.6
  },
@@ -211,7 +211,7 @@
   "task": "atlas-2",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 32,
   "minutes": 25.5
  },
@@ -374,6 +374,14 @@
   "outcome": "solved",
   "steps": 57,
   "minutes": 12.6
+ },
+ {
+  "task": "backplane-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 61,
+  "minutes": 11.1
  },
  {
   "task": "backplane-1",
@@ -723,7 +731,7 @@
   "task": "index-1",
   "model": "cc-sonnet",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 8,
   "minutes": 25.2
  },
@@ -971,7 +979,7 @@
   "task": "mitred-1",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 0,
   "minutes": 25.1
  },
@@ -979,7 +987,7 @@
   "task": "mitred-1",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 0,
   "minutes": 25.1
  },
@@ -1035,9 +1043,25 @@
   "task": "mitred-1",
   "model": "cc-sonnet-max",
   "setup": "controls",
+  "outcome": "did not finish",
+  "steps": 0,
+  "minutes": 47.6
+ },
+ {
+  "task": "mitred-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
   "outcome": "solved",
   "steps": 59,
   "minutes": 13.6
+ },
+ {
+  "task": "mitred-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "did not finish",
+  "steps": 7,
+  "minutes": 60.1
  },
  {
   "task": "mitred-1",
@@ -1059,7 +1083,7 @@
   "task": "mitred-2",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 0,
   "minutes": 25.1
  },
@@ -1067,7 +1091,7 @@
   "task": "mitred-2",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 1,
   "minutes": 25.1
  },
@@ -1139,7 +1163,7 @@
   "task": "nest-1",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 0,
   "minutes": 25.1
  },
@@ -1147,7 +1171,7 @@
   "task": "nest-1",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 1,
   "minutes": 25.1
  },
@@ -1225,6 +1249,14 @@
  },
  {
   "task": "nest-1",
+  "model": "cc-sonnet-max",
+  "setup": "controls",
+  "outcome": "did not finish",
+  "steps": 0,
+  "minutes": 46.3
+ },
+ {
+  "task": "nest-1",
   "model": "deepseek-flash",
   "setup": "controls",
   "outcome": "gave up",
@@ -1251,7 +1283,7 @@
   "task": "nest-2",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 1,
   "minutes": 25.1
  },
@@ -1259,7 +1291,7 @@
   "task": "nest-2",
   "model": "agy-neon",
   "setup": "controls",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 0,
   "minutes": 25.1
  },
@@ -1278,6 +1310,14 @@
   "outcome": "gave up",
   "steps": 1,
   "minutes": 2.4
+ },
+ {
+  "task": "nest-2",
+  "model": "cc-opus",
+  "setup": "controls",
+  "outcome": "solved",
+  "steps": 34,
+  "minutes": 11.6
  },
  {
   "task": "nest-2",
@@ -1739,7 +1779,7 @@
   "task": "stack-1",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 66,
   "minutes": 25.2
  },
@@ -1747,7 +1787,7 @@
   "task": "stack-1",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 7,
   "minutes": 25.1
  },
@@ -1819,7 +1859,7 @@
   "task": "stack-2",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 98,
   "minutes": 25.1
  },
@@ -1827,7 +1867,7 @@
   "task": "stack-2",
   "model": "agy-neon",
   "setup": "standard",
-  "outcome": "out of time",
+  "outcome": "did not finish",
   "steps": 83,
   "minutes": 25.1
  },
